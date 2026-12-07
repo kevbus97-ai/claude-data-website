@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cómo construir un tablero efectivo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: material de clase, sereno y preciso; cada visual explica un concepto.
+   IDEA: un tablero de ventas en obra: se ensambla nivel a nivel ante el lector.
+   PICTURE: el tablero simulado (estilo de la casa, oscuro) que crece con un selector de 11 niveles.
+   COLOUR and TYPE: página clara de Claude (marfil, tinta, arcilla como único acento); el tablero conserva su azul #4C8DFF. EB Garamond + Inter.
+   LAYOUT: banda héroe con el tablero; luego bandas por concepto, texto a un lado y su infografía al otro; cierre con lista de control. */
+:root{color-scheme:light dark;
+--bg:light-dark(#faf9f5,#1a1915);--sf:light-dark(#f0eee6,#262520);--ln:light-dark(#dedad0,#3a3832);
+--ink:light-dark(#141413,#f0eee6);--mut:light-dark(#5e5d59,#a8a59b);--clay:light-dark(#c2603f,#e0825f);
+--clay2:light-dark(#f3ddd2,#4a3026);--good:light-dark(#3b8a5a,#5fb582);--bad:light-dark(#c2483c,#e2675b);--grey:light-dark(#b9b5aa,#6c6a62)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"EB Garamond",Georgia,serif;font-weight:500;line-height:1.08;text-wrap:balance;margin:0 0 .5em}
+h1{font-size:clamp(36px,5vw,54px)}h2{font-size:clamp(30px,3.6vw,42px)}h3{font-size:22px;font-weight:600}
+p{margin:0 0 1em;max-width:68ch}.mut{color:var(--mut)}small,.sm{font-size:13.5px}
+.band{padding:clamp(32px,5vw,72px) max(5vw,16px)}.in{max-width:1240px;margin:0 auto}
+.alt{background:var(--sf)}
+.two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:start}
+@media(max-width:900px){.two{grid-template-columns:minmax(0,1fr)}}
+nav.scroll{display:flex;gap:4px;overflow-x:auto;padding:8px max(5vw,16px);border-bottom:1px solid var(--ln);background:var(--bg);font-size:14px}
+nav.scroll a{flex:none;color:var(--mut);text-decoration:none;padding:10px 12px;border-radius:8px}
+nav.scroll a:hover,nav.scroll a:focus-visible{color:var(--ink);background:var(--sf)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+a{color:var(--clay)}
+.kick{color:var(--clay);font-weight:600;font-size:14px;margin-bottom:10px}
+button{font:inherit;color:inherit;cursor:pointer}
+.btn{min-height:44px;padding:0 16px;border:1px solid var(--ln);background:var(--bg);border-radius:10px}
+.btn:hover{border-color:var(--ink)}.btn[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+:focus-visible{outline:2px solid var(--clay);outline-offset:2px}
+.fig{position:relative;min-height:340px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--ln);vertical-align:top}th{font-weight:600}
+td.n{text-align:right;white-space:nowrap}
+.note{font-size:13.5px;color:var(--mut);border-left:2px solid var(--ln);padding-left:12px}
+/* héroe */
+.hero{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(24px,3vw,44px);align-items:start}
+@media(max-width:980px){.hero{grid-template-columns:minmax(0,1fr)}}
+.ctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:18px 0}
+input[type=range]{flex:1;min-width:160px;accent-color:var(--clay);height:44px}
+.lvl{font-family:"EB Garamond",serif;font-size:64px;line-height:1;color:var(--clay)}
+.pn{border-top:1px solid var(--ln);padding-top:14px;margin-top:14px}
+.pn dt{font-size:13.5px;color:var(--mut);margin-top:10px}.pn dd{margin:2px 0 0}
+.dots{display:flex;gap:4px;flex-wrap:wrap}.dots button{width:30px;height:30px;border-radius:50%;border:1px solid var(--ln);background:var(--bg);font-size:12.5px}
+.dots button.on{background:var(--clay);color:#fff;border-color:var(--clay)}.dots button.done{background:var(--clay2)}
+/* tablero simulado */
+.mock{--mb:#ffffff;--ms:#f4f4f4;--mln:#d6d6d6;--mt:#222;--mt2:#666;--ma:#4C8DFF;--mg:#3FB950;--mr:#F85149;--mgr:#9aa0a6;
+border-radius:14px;border:1px solid var(--mln);background:var(--mb);color:var(--mt);padding:clamp(14px,2vw,24px);font-size:13.5px;transition:background .4s,color .4s;min-height:520px}
+.mock.house{--mb:#0B0D10;--ms:#14171C;--mln:#23272E;--mt:#F2F4F7;--mt2:#A0A6B1;--mgr:#6B7280;font-family:Inter,sans-serif}
+.mock .hd{font-size:12px;color:var(--mt2)}.mock .tt{font-size:clamp(19px,2.3vw,26px);font-weight:600;line-height:1.2;margin:4px 0}
+.mock .cx{font-size:13.5px;color:var(--mt2);margin-bottom:14px}
+.mg{display:grid;gap:10px}.mg.k3{grid-template-columns:repeat(3,minmax(0,1fr))}.mg.k12{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:560px){.mg.k3{grid-template-columns:minmax(0,1fr)}.mg.k12{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.card{background:var(--ms);border:1px solid var(--mln);border-radius:8px;padding:10px 12px}
+.card .l{color:var(--mt2);font-size:12.5px}.card .v{font-size:clamp(22px,3vw,34px);font-weight:600;line-height:1.15}.card .c{font-size:12.5px;color:var(--mt2)}
+.k12 .card .v{font-size:18px}
+.up{color:var(--mg)}.dn{color:var(--mr)}
+.rowc{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:10px;margin-top:10px}
+@media(max-width:560px){.rowc{grid-template-columns:minmax(0,1fr)}}
+.bars .b{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3.6em;gap:8px;align-items:center;margin:6px 0;font-size:12.5px}
+.bars .tr{position:relative;height:16px}.bars .tr i{position:absolute;top:0;height:100%;border-radius:2px}
+.bars .tr::before{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;border-left:1px solid var(--mgr)}
+.bars .vv{text-align:right;white-space:nowrap}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--mln);border-radius:20px;padding:3px 10px;font-size:12px;margin:0 6px 6px 0;color:var(--mt2)}
+.chip b{color:var(--mt);font-weight:500}
+.why{font-size:12.5px;margin:0;padding:0;list-style:none}.why li{padding:4px 0 4px 14px;border-left:2px solid var(--mln);margin-left:4px}
+.why li.k{border-color:var(--ma)}.why li.q{border-left-style:dashed;color:var(--mt2)}
+.close{border:1px solid var(--ma);border-radius:8px;padding:10px 12px;margin-top:10px;font-size:12.5px}
+.close b{color:var(--ma)}
+.ft{margin-top:12px;font-size:11.5px;color:var(--mt2);border-top:1px solid var(--mln);padding-top:8px}
+.qa{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.qa span{font-size:11.5px;border-radius:4px;padding:2px 8px;background:color-mix(in srgb,var(--mg) 18%,transparent);color:var(--mt)}
+.fade{animation:fd .45s ease}@keyframes fd{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.fade{animation:none}.mock{transition:none}html{scroll-behavior:auto}}
+.tag{display:inline-block;font-size:11.5px;color:var(--mt2);border:1px dashed var(--mln);border-radius:4px;padding:1px 6px;margin-left:6px}
+/* infografías */
+.flow{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:0;counter-reset:f}
+@media(max-width:900px){.flow{grid-template-columns:minmax(0,1fr)}}
+.flow>div{position:relative;padding:16px 14px 16px 0}
+.flow>div::after{content:"";position:absolute;right:6px;top:30px;width:10px;height:10px;border-top:2px solid var(--grey);border-right:2px solid var(--grey);transform:rotate(45deg)}
+.flow>div:last-child::after{display:none}
+@media(max-width:900px){.flow>div{padding:8px 0 18px 44px}.flow>div::after{left:12px;right:auto;top:auto;bottom:2px;transform:rotate(135deg)}}
+.flow .ic{width:38px;height:38px;border-radius:50%;background:var(--bg);border:2px solid var(--ink);display:grid;place-items:center;font-weight:600;font-size:14px;margin-bottom:10px}
+@media(max-width:900px){.flow .ic{position:absolute;left:0;top:6px}}
+.flow .ic.a{border-color:var(--clay);color:var(--clay)}
+.flow h4{margin:0 0 4px;font-size:15px}.flow p{font-size:13.5px;color:var(--mut);margin:0}
+.crit{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--ln);border:1px solid var(--ln);border-radius:12px;overflow:hidden}
+@media(max-width:760px){.crit{grid-template-columns:minmax(0,1fr)}}
+.crit>div{background:var(--bg);padding:20px}.crit .q{font-family:"EB Garamond",serif;font-size:21px;line-height:1.2;margin-bottom:6px}
+.pyr{display:grid;gap:8px;justify-items:center;margin-top:8px}
+.pyr div{border-radius:8px;display:grid;place-items:center;text-align:center;padding:12px;font-size:14px}
+.pyr .p1{width:40%;background:var(--clay);color:#fff}.pyr .p3{width:68%;background:var(--clay2)}.pyr .p5{width:96%;background:var(--sf);border:1px solid var(--ln)}
+.alt .pyr .p5{background:var(--bg)}
+.chain{list-style:none;margin:0;padding:0;counter-reset:c}
+.chain li{position:relative;padding:0 0 20px 56px;counter-increment:c}
+.chain li::before{content:counter(c);position:absolute;left:0;top:0;width:38px;height:38px;border-radius:50%;border:2px solid var(--ink);display:grid;place-items:center;font-weight:600;background:var(--bg)}
+.chain li::after{content:"";position:absolute;left:18px;top:40px;bottom:2px;border-left:2px solid var(--ln)}
+.chain li:last-child::after{display:none}
+.chain li.q::before{border-style:dashed;color:var(--mut);border-color:var(--mut)}
+.chain b{display:block}.chain .x{font-size:13.5px;color:var(--mut)}
+.chain .no{display:inline-block;font-size:12.5px;border:1px solid var(--ln);border-radius:4px;padding:0 6px;margin:4px 4px 0 0;text-decoration:line-through;color:var(--mut)}
+.mx{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);gap:8px}
+.mx .h{font-size:13.5px;color:var(--mut);align-self:end;padding:0 4px}
+.mx .v{writing-mode:vertical-rl;transform:rotate(180deg);font-size:13.5px;color:var(--mut);text-align:center}
+.mx .c{border-radius:10px;padding:16px;min-height:130px;border:1px solid var(--ln)}
+.mx .c1{background:var(--clay);color:#fff;border-color:var(--clay)}.mx .c2{background:var(--clay2)}
+.mx .c h4{margin:0 0 6px;font-size:16px}.mx .c p{font-size:13.5px;margin:0}
+.types{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0}
+@media(max-width:760px){.types{grid-template-columns:minmax(0,1fr)}}
+.types>div{border:1px solid var(--ln);border-radius:12px;padding:18px;background:var(--bg)}
+.types>div.on{border-color:var(--clay);box-shadow:inset 0 0 0 1px var(--clay)}
+.tl{display:flex;height:10px;border-radius:5px;overflow:hidden;margin:10px 0 4px;background:var(--sf)}
+.tl i{display:block}.tl .pa{background:var(--grey)}.tl .fu{background:var(--clay)}
+.phases{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:6px}
+@media(max-width:900px){.phases{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.phases div{border-top:3px solid var(--clay);padding:10px 4px 0;font-size:13.5px}.phases b{display:block;font-size:15px}
+.chk label{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--ln);cursor:pointer}
+.chk input{width:20px;height:20px;margin-top:2px;accent-color:var(--clay);flex:none}
+.meter{height:12px;background:var(--sf);border-radius:6px;overflow:hidden;margin:6px 0 4px}.meter i{display:block;height:100%;background:var(--clay);transition:width .3s}
+.grp{font-weight:600;margin-top:18px}
+details{border-top:1px solid var(--ln);padding:12px 0}summary{cursor:pointer;font-weight:600;min-height:32px}
+dl.gl{display:grid;grid-template-columns:minmax(0,14em) minmax(0,1fr);gap:8px 20px;margin:12px 0}
+@media(max-width:600px){dl.gl{grid-template-columns:minmax(0,1fr)}dl.gl dd{margin-bottom:8px}}
+dl.gl dt{font-weight:600}dl.gl dd{margin:0;color:var(--mut)}
+.thesis{font-family:"EB Garamond",serif;font-size:clamp(24px,3vw,34px);line-height:1.25;max-width:30ch}
+footer{padding:28px max(5vw,16px);font-size:13.5px;color:var(--mut);border-top:1px solid var(--ln)}
+
+.stairs{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:6px;align-items:end;height:clamp(220px,32vw,340px);margin:28px 0 10px}
+.stairs a{display:flex;flex-direction:column;justify-content:space-between;text-decoration:none;color:var(--ink);background:var(--sf);border-top:3px solid var(--clay);border-radius:6px 6px 0 0;padding:8px 6px;font-size:13.5px;line-height:1.2;transition:background .2s}
+.stairs a:hover,.stairs a:focus-visible{background:var(--clay2)}
+.stairs a b{font-family:"EB Garamond",serif;font-size:26px;color:var(--clay);font-weight:500}
+.stairs a:last-child{background:var(--clay);color:#fff}.stairs a:last-child b{color:#fff}
+@media(max-width:700px){.stairs a span{display:none}.stairs a b{font-size:18px}.stairs{gap:3px}}
+.scrolly{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,3vw,44px);align-items:start;margin-top:24px}
+.stick{position:sticky;top:64px}
+.stick .mock{max-height:calc(100vh - 150px);overflow:auto;min-height:0}
+@media(max-width:980px){.scrolly{grid-template-columns:minmax(0,1fr)}.stick{position:static;order:-1}.stick .mock{max-height:none}}
+.lv{padding:28px 0 36px;border-bottom:1px solid var(--ln)}
+.lv:first-child{padding-top:0}
+.lv .ln{color:var(--clay);font-weight:600;font-size:14px}
+.lv h3{font-size:clamp(24px,2.6vw,30px);font-weight:500}
+.lvl{font-family:"EB Garamond",serif;font-size:34px;line-height:1;color:var(--clay);min-width:1.4em;text-align:center}
+.prompt{margin-top:20px;border:1px solid var(--ln);border-left:4px solid var(--clay);border-radius:8px;background:var(--bg);padding:14px 16px}
+.alt .prompt{background:var(--bg)}
+.prompt .ph{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13.5px;color:var(--clay);font-weight:600;margin-bottom:6px}
+.prompt p{margin:0;font-size:15.5px;max-width:none}
+.cp{min-height:36px;padding:0 12px;border:1px solid var(--ln);border-radius:8px;background:var(--sf);font-size:13.5px;font-weight:500;color:var(--ink)}
+.cp:hover{border-color:var(--ink)}
+.see{display:none;margin-top:10px}@media(max-width:980px){.see{display:inline-flex;align-items:center}}
+.defs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media(max-width:600px){.defs{grid-template-columns:minmax(0,1fr)}}
+.defs div{background:var(--bg);border:1px solid var(--ln);border-radius:10px;padding:12px}.defs .q{font-size:13.5px;color:var(--mut)}.defs .a{font-weight:600}
+.defs .x{font-size:13.5px;color:var(--mut);text-decoration:line-through}
+.rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(max-width:600px){.rules{grid-template-columns:minmax(0,1fr)}}
+.rules div{background:var(--bg);border:1px solid var(--ln);border-radius:10px;padding:14px}.rules b{display:block;margin-bottom:4px}.rules span{font-size:14px;color:var(--mut)}
+.prof{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(max-width:600px){.prof{grid-template-columns:minmax(0,1fr)}}
+.prof>div{border-radius:10px;padding:14px;border:1px solid var(--ln)}
+.prof .sw{display:flex;gap:4px;margin-top:8px}.prof .sw i{width:22px;height:22px;border-radius:4px;border:1px solid rgba(128,128,128,.3)}
+.panel{border:1px solid var(--ln);border-radius:12px;padding:20px;background:var(--bg)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band" id="inicio">
+<div class="in">
+ <div class="kick">Material de clase · Claude Data</div>
+ <h1>Un buen tablero no se dibuja: se construye concepto a concepto</h1>
+ <p class="mut" style="font-size:18px">El objetivo es explotar las capacidades de Claude Data. El argumento: se logra aplicando, uno a uno, los conceptos que hacen bueno a un tablero. Partimos de “arma un tablero de ventas” y subimos once escalones, cada uno con el prompt que produce su resultado.</p>
+ <div class="stairs" id="stairs" aria-label="Los once niveles"></div>
+ <p class="sm mut">Cada escalón activa más capacidades de Claude Data. Toca uno para ir a su nivel.</p>
+</div>
+</header>
+
+<nav class="scroll" aria-label="Secciones">
+ <a href="#claude-data">Claude Data</a><a href="#bueno">Qué lo hace bueno</a><a href="#nivel-1">Nivel 1</a><a href="#nivel-2">2 · Decisión</a><a href="#nivel-3">3 · Jerarquía</a><a href="#nivel-4">4 · Datos</a><a href="#nivel-5">5 · Porqués</a><a href="#nivel-6">6 · Atención</a><a href="#nivel-7">7 · Interacción</a><a href="#nivel-8">8 · Narrativa y forecast</a><a href="#nivel-9">9 · Acción</a><a href="#nivel-10">10 · Estilo</a><a href="#nivel-11">11 · QA</a><a href="#skill">La skill</a><a href="#control">Control</a><a href="#glosario">Glosario</a>
+</nav>
+
+<section class="band alt" id="claude-data"><div class="in">
+ <div class="kick">Parte 1 · La plataforma</div>
+ <h2>Claude Data: cada número recorre un camino que el lector puede revisar</h2>
+ <div class="two">
+  <div>
+   <p>Claude Data es el tipo de artifact de Claude para tableros, páginas de métricas y reportes recurrentes. Su objetivo es que cada número muestre de dónde viene: los datos se consultan en vivo sobre tus conectores (por ejemplo, BigQuery), los cálculos se declaran con su fórmula y cada lector ve solo lo que su propio acceso le permite.</p>
+   <p><b>Límites:</b> las consultas son de solo lectura y cualquier escritura en el origen requiere aprobación. No hay refresco por temporizador: los datos se actualizan al abrir el tablero. Un archivo adjunto es una foto y hay que refrescarlo aparte.</p>
+  </div>
+  <table class="stack"><thead><tr><th>Capacidad</th><th>Concepto que la activa</th></tr></thead><tbody id="caps"></tbody></table>
+ </div>
+ <h3 style="margin-top:36px">El camino de un número</h3>
+ <div class="flow" id="flow"></div>
+</div></section>
+
+<section class="band" id="bueno"><div class="in">
+ <div class="kick">Parte 2 · El criterio</div>
+ <h2>Un tablero es bueno cuando responde seis preguntas sin que el lector las haga</h2>
+ <p class="mut">Un tablero existe para cambiar una decisión. Si nadie decide nada distinto después de verlo, es un inventario de métricas. Cada pregunta se responde en uno o más niveles de la escalera.</p>
+ <div class="crit" id="crit"></div>
+</div></section>
+
+<section class="band alt" id="escalera"><div class="in">
+ <div class="kick">Parte 3 · El caso</div>
+ <h2>Un tablero de ventas en once niveles</h2>
+ <p class="mut">Lee cada nivel y el tablero simulado cambia contigo (en el celular, con el botón “Ver el resultado”). Cada prompt se envía como un turno nuevo en la misma conversación, sobre el resultado del nivel anterior.</p>
+ <div class="scrolly">
+  <div class="arts">
+
+<article class="lv" id="nivel-1" data-l="1">
+ <div class="ln">Nivel 1</div><h3>Pedido simple</h3>
+ <p>Claude entrega algo correcto y completo: doce métricas y seis gráficos (ventas, unidades, ticket, por canal, por región, por vendedor, top clientes…). No hay titular, ningún número destaca y nada dice qué hacer. Es un inventario, no un tablero, y usa una fracción de lo que Claude Data puede hacer.</p>
+</article>
+
+<article class="lv" id="nivel-2" data-l="2">
+ <div class="ln">Nivel 2</div><h3>Decisión y gran idea</h3>
+ <p>Antes de dibujar se responden ocho preguntas. La decisión manda y ordena a las demás.</p>
+ <table class="stack"><thead><tr><th>Pregunta</th><th>Ejemplo para ventas</th></tr></thead><tbody id="intake"></tbody></table>
+ <p class="note" style="margin-top:14px">La prueba de los tres minutos: si tuvieras tres minutos para presentar el tablero, ¿qué dirías? Si no cabe en una frase o no sobrevive a un “¿y entonces?”, aún no es una gran idea.</p>
+</article>
+
+<article class="lv" id="nivel-3" data-l="3">
+ <div class="ln">Nivel 3</div><h3>Jerarquía y contexto: un titular, tres KPIs, cinco módulos</h3>
+ <p>El primer KPI sostiene el titular y los otros dos lo apoyan. Cada número lleva su comparación y su ventana. Rige un principio: <b>un número, un lugar</b>. El titular lleva la dirección y la magnitud (−8,2%); la tarjeta lleva el valor y su referencia, sin repetir el delta.</p>
+ <div class="pyr">
+  <div class="p1"><span><b>1 titular</b><br>la conclusión</span></div>
+  <div class="p3"><span><b>3 KPIs</b><br>ingreso · margen · cumplimiento</span></div>
+  <div class="p5"><span><b>5 módulos como máximo</b><br>canal · porqués · evolución · proyección · cierre</span></div>
+ </div>
+</article>
+
+<article class="lv" id="nivel-4" data-l="4">
+ <div class="ln">Nivel 4</div><h3>Datos y definiciones</h3>
+ <p>“Ventas” no es un solo número. Antes de calcular se fijan la definición, el grano y la ventana, leyendo primero lo que el conector ya define.</p>
+ <div class="defs" id="defs"></div>
+ <p class="note" style="margin-top:14px"><b>Solo datos.</b> Las hipótesis salen de los datos consultados. Lo que requiere información externa (la competencia, el mercado) queda como pregunta abierta, con el dato que la respondería.</p>
+</article>
+
+<article class="lv" id="nivel-5" data-l="5">
+ <div class="ln">Nivel 5</div><h3>Cadena de porqués: el “dónde” va antes del “por qué”</h3>
+ <p>La variación se descompone por canal y las partes deben sumar el total. Después se pregunta “¿por qué?” sobre cada respuesta, descartando hipótesis con los mismos datos.</p>
+ <div class="fig" id="wf" role="img" aria-label="Puente de septiembre a octubre por canal"></div>
+ <p class="sm mut">Puente de ingreso por canal, S/ miles, eje desde cero. Datos de ejemplo.</p>
+ <ol class="chain">
+  <li><b>¿Qué pasó?</b><span class="x">El ingreso cae de 5.244 a 4.814 (−8,2%).</span></li>
+  <li><b>¿Dónde?</b><span class="x">Digital explica −460; los otros tres canales compensan +30.</span></li>
+  <li><b>¿Por qué ahí?</b><span class="x">Bajan los pedidos digitales; el ticket se mantiene.</span><br><span class="no">precio</span><span class="no">mezcla de productos</span></li>
+  <li><b>¿Y por qué eso?</b><span class="x">La conversión del sitio cae con el tráfico estable.</span><br><span class="no">menos visitas</span></li>
+  <li class="q"><b>Se acaban los datos</b><span class="x">¿Cambió algo fuera? Queda como pregunta abierta, con el dato que la respondería: la inversión por campaña.</span></li>
+ </ol>
+</article>
+
+<article class="lv" id="nivel-6" data-l="6">
+ <div class="ln">Nivel 6</div><h3>Gráficos y atención: si todo destaca, nada destaca</h3>
+ <p>El gráfico se elige por la pregunta y se limpia antes de decorarse: un solo acento, el resto en grises, etiqueta directa y barras desde cero. Compara las dos versiones.</p>
+ <div class="ctl" role="group" aria-label="Versión del gráfico">
+  <button class="btn" id="bA" aria-pressed="true">Sin intención</button>
+  <button class="btn" id="bB" aria-pressed="false">Con un acento</button>
+ </div>
+ <div id="att" class="panel"></div>
+</article>
+
+<article class="lv" id="nivel-7" data-l="7">
+ <div class="ln">Nivel 7</div><h3>Interacción: solo la que cambia una decisión</h3>
+ <div class="rules" id="rules"></div>
+</article>
+
+<article class="lv" id="nivel-8" data-l="8">
+ <div class="ln">Nivel 8</div><h3>Narrativa y forecast: el reporte pasa a ser estratégico</h3>
+ <p>Si la audiencia es la dirección y la cadencia trimestral, el tablero mira atrás y adelante, y cuenta una historia en tres actos.</p>
+ <div class="fig" id="arc" style="min-height:290px" role="img" aria-label="Arco narrativo: inicio, desarrollo y cierre"></div>
+ <p><b>Lógica vertical:</b> leídos en orden, los títulos de los módulos cuentan la historia. <b>Lógica horizontal:</b> cada módulo sostiene la gran idea; el que no, se quita. Antes de construir se escribe el storyboard en texto.</p>
+ <div class="types" id="types"></div>
+ <div class="ctl" role="group" aria-label="Modo del gráfico">
+  <button class="btn" id="fP" aria-pressed="true">Proyección</button>
+  <button class="btn" id="fT" aria-pressed="false">Prueba de anomalía</button>
+ </div>
+ <div class="fig" id="fc" role="img" aria-label="Serie real y proyección con rango"></div>
+ <p class="sm mut" id="fcn"></p>
+ <p class="sm"><b>Cinco reglas:</b> lo real y lo proyectado se ven distintos; siempre un rango; se declaran método, horizonte y ventana; el cierre depende del rango; una caída dentro del intervalo no es anomalía. <b>Tres vías:</b> en la consulta (<code>AI.FORECAST</code>), como cálculo declarado o en un archivo con su código.</p>
+</article>
+
+<article class="lv" id="nivel-9" data-l="9">
+ <div class="ln">Nivel 9</div><h3>Acción y monitoreo: el cierre ordena acciones</h3>
+ <p>Cada acción lleva la métrica que dirá si funcionó, su umbral, un dueño y una fecha de revisión.</p>
+ <div class="mx">
+  <span></span><span class="h">Urgente</span><span class="h">No urgente</span>
+  <span class="v">Importante</span>
+  <div class="c c1"><h4>Hacer ya</h4><p>Revisar la inversión en digital. Dueño: gerente comercial.</p></div>
+  <div class="c c2"><h4>Programar</h4><p>Evaluar el mix de canales en el próximo trimestre.</p></div>
+  <span class="v">No importante</span>
+  <div class="c"><h4>Delegar</h4><p>Actualizar la meta por canal, con planeamiento.</p></div>
+  <div class="c"><h4>Descartar</h4><p>Ajustar el ticket: no explica la caída.</p></div>
+ </div>
+</article>
+
+<article class="lv" id="nivel-10" data-l="10">
+ <div class="ln">Nivel 10</div><h3>Estilo: un perfil completo, al final</h3>
+ <p>Con el contenido congelado se aplica un perfil visual para que los tableros de una casa se reconozcan entre sí. Cada perfil tiene variante clara y oscura.</p>
+ <div class="prof" id="prof"></div>
+</article>
+
+<article class="lv" id="nivel-11" data-l="11">
+ <div class="ln">Nivel 11</div><h3>QA y seguimiento: entregar no es terminar</h3>
+ <p>Antes de entregar se pasa la <a href="#control">lista de control</a>. A las dos a cuatro semanas se valida si se usa; si nadie lo abre, el siguiente paso es recortarlo, no ampliarlo. Las preguntas abiertas abren el siguiente brief.</p>
+ <div class="fig" id="cyc" style="min-height:360px" role="img" aria-label="Ciclo: recolectar, analizar, visualizar, actuar, monitorear"></div>
+</article>
+
+  </div>
+  <div class="stick">
+   <div class="ctl" style="margin:0 0 10px">
+    <button class="btn" id="prev" aria-label="Nivel anterior">‹</button>
+    <input type="range" id="rg" min="1" max="11" value="1" aria-label="Nivel del tablero">
+    <button class="btn" id="next" aria-label="Nivel siguiente">›</button>
+    <span class="lvl" id="ln">1</span>
+   </div>
+   <div class="mock" id="mock"></div>
+   <p class="sm mut" style="margin:6px 0 0"><span id="lk"></span> Cifras de ejemplo, S/ miles.</p>
+  </div>
+ </div>
+</div></section>
+
+<section class="band" id="skill"><div class="in">
+ <div class="kick">Parte 4 · Al final, la skill</div>
+ <h2>Once prompts condensados en una skill: basta con pedir el tablero</h2>
+ <p>La skill <code>dashboard-creator-html</code> no agrega ideas: guarda las de los once niveles y las agrupa en nueve fases. Con ella activa, el pedido del nivel 1 recorre la escalera completa, y lo primero que hace Claude es preguntar qué decisión va a apoyar el tablero.</p>
+ <div class="phases" id="ph"></div>
+ <div class="prompt" style="margin-top:28px"><div class="ph"><span>Prompt con la skill activa</span><button class="cp" data-t="Hazme un tablero de ventas con los datos de BigQuery. Lo usa el gerente comercial en el cierre mensual para decidir dónde reasignar presupuesto.">Copiar</button></div><p>Hazme un tablero de ventas con los datos de BigQuery. Lo usa el gerente comercial en el cierre mensual para decidir dónde reasignar presupuesto.</p></div>
+ <p class="thesis" style="margin-top:36px">La escalera mostró que cada concepto activa una capacidad. La skill solo asegura que ningún nivel se salte.</p>
+</div></section>
+
+<section class="band alt" id="control"><div class="in two">
+ <div>
+  <div class="kick">Para usar con el tablero abierto</div>
+  <h2>Lista de control antes de entregar</h2>
+  <p>Marca cada punto en tu propio tablero. Si falla un bloqueante, no se entrega.</p>
+  <div class="meter"><i id="mt" style="width:0%"></i></div>
+  <p class="sm mut" id="mtx">0 de 0 revisados</p>
+  <button class="btn" id="rs">Restablecer</button>
+ </div>
+ <div class="chk" id="chk"></div>
+</div></section>
+
+<section class="band" id="glosario"><div class="in">
+ <h2>Glosario y lecturas</h2>
+ <details open><summary>Glosario</summary><dl class="gl" id="gl"></dl></details>
+ <details><summary>Ejercicios para practicar</summary>
+  <ol>
+   <li>Reescribe el titular de un tablero que uses hoy como una conclusión con dirección y magnitud.</li>
+   <li>Escribe su gran idea en una frase y sométela al “¿y entonces?”.</li>
+   <li>Haz su storyboard en texto y aplica la lógica vertical y horizontal.</li>
+   <li>Envía los once prompts de esta página en orden sobre tus propios datos y anota en qué nivel sentiste el mayor salto.</li>
+   <li>Agrega una proyección a seis meses con rango y aplica la prueba de anomalía.</li>
+  </ol>
+ </details>
+ <details><summary>Referencias</summary>
+  <p>Knaflic, C. N. <i>Storytelling with Data</i>. Wiley, 2015. El mapa de ideas de esta página se hizo de memoria sobre el libro; conviene contrastarlo con el texto antes de citarlo.</p>
+ </details>
+</div></section>
+
+<footer>Cómo construir un tablero efectivo · material de clase. Todas las cifras son de ejemplo.</footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const NS='http://www.w3.org/2000/svg';
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+
+/* ---------- escalera ---------- */
+const L=[
+['Pedido simple','Ninguno todavía: “armáme un tablero de ventas”.','Doce métricas con el mismo peso y muchos colores. Correcto y completo, pero nada dice qué mirar.','Datasets y una página básica.'],
+['Decisión y gran idea','Antes de dibujar: decisión, audiencia, cadencia, comparación, KPIs, acción, gran idea y técnica.','El título deja de ser una etiqueta y pasa a ser una conclusión.','Elegir los datasets que responden la pregunta; certificadas primero.'],
+['Jerarquía y contexto','Un titular, tres KPIs, cinco módulos. Cada número con comparación y ventana.','Las doce tarjetas se reducen a tres, cada una con su referencia.','Cálculos declarados y marcas de origen en cada KPI.'],
+['Datos y definiciones','Definición, grano y ventana antes de calcular. Solo datos; lo externo queda como pregunta abierta.','Aparece el pie con definiciones, fuente y frescura.','Definiciones del conector y panel de fuentes.'],
+['Cadena de porqués','Se segmenta primero y se pregunta “¿por qué?” sobre cada respuesta, descartando hipótesis.','Un módulo explica la caída paso a paso y termina en una pregunta abierta.','Consultas por segmento, cada nivel con su marca.'],
+['Gráficos y atención','Gráfico por pregunta, sin desorden. Un solo acento para lo que importa.','El gráfico por canal pierde el arcoíris: solo digital destaca.','Gráficos con tooltips, marcados a su dataset.'],
+['Interacción','Máximo tres filtros con valor por defecto; detalle bajo demanda; estados explicados.','Aparecen filtros fijos con estado visible y restablecer.','Filtros como parámetros de la consulta; vista adaptable.'],
+['Narrativa y forecast','Tres actos, lógica vertical y horizontal. Mirada hacia adelante con rango.','Se suma la proyección del trimestre con su rango.','Pronóstico en la consulta o como cálculo declarado; historia con scroll.'],
+['Acción y monitoreo','Matriz urgente × importante. Cada acción con métrica, umbral, dueño y fecha.','El cierre deja de resumir y propone la acción.','El cierre vive en la página, con su evidencia marcada.'],
+['Estilo','Con el contenido congelado, un perfil visual completo y coherente.','El tablero adopta el estilo de la casa: tema oscuro, un acento azul.','Looks claro y oscuro; vista de impresión.'],
+['QA y seguimiento','Lista de control antes de entregar; validar el uso después.','Se marcan los controles pasados y la fecha de revisión.','Verificación, acceso por lector y entrega con supuestos.']];
+
+const CH=[['Digital',-460],['Tiendas',-50],['Telemarketing',20],['Alianzas',60]];
+const RB=['#e8710a','#9334e6','#1e8e3e','#d93025'];
+const th=n=>String(Math.abs(n)).replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+const fmt=n=>(n>0?'+':n<0?'−':'')+th(n);
+
+function bars(lv){
+ const mx=Math.max(...CH.map(c=>Math.abs(c[1])));
+ return '<div class="bars">'+CH.map((c,i)=>{
+  const w=Math.abs(c[1])/mx*50, left=c[1]<0?50-w:50;
+  const col=lv<6?RB[i]:(i===0?'var(--ma)':'var(--mgr)');
+  return `<div class="b"><span>${c[0]}</span><span class="tr"><i style="left:${left}%;width:${w}%;background:${col}"></i></span><span class="vv">${fmt(c[1])}</span></div>`}).join('')+'</div>';
+}
+function spark(){
+ return `<svg viewBox="0 0 200 60" width="100%" height="64" aria-hidden="true"><path d="M5 40 L40 36 L75 38 L110 30 L130 32" fill="none" stroke="var(--mgr)" stroke-width="2"/><path d="M130 32 L195 10 L195 44 Z" fill="var(--ma)" fill-opacity=".18"/><path d="M130 32 L195 26" stroke="var(--ma)" stroke-width="2" stroke-dasharray="4 3" fill="none"/><line x1="130" x2="130" y1="4" y2="56" stroke="var(--mgr)" stroke-dasharray="2 3"/></svg><div style="font-size:11.5px;color:var(--mt2)">Proyección T1: 4.700 a 5.300 (rango)</div>`;
+}
+function mock(lv){
+ let h='';
+ const hd=lv>=10?'<div class="hd">Comercial · Ventas · Mensual</div>':'';
+ h+=hd;
+ if(lv===1){
+  h+='<div class="tt">Dashboard de ventas</div><div class="cx">Octubre</div><div class="mg k12">';
+  const m=[['Ventas','4.814'],['Unidades','61.2k'],['Ticket','78,6'],['Clientes','12.4k'],['Margen','31,0%'],['Descuentos','6,1%'],['Devol.','2,3%'],['Meta','91,3%'],['Pedidos','15.7k'],['Regiones','8'],['Vendedores','42'],['Productos','310']];
+  h+=m.map((x,i)=>`<div class="card"><div class="l">${x[0]}</div><div class="v" style="color:${RB[i%4]}">${x[1]}</div></div>`).join('')+'</div>';
+  h+='<div class="rowc"><div class="card"><div class="l">Por canal</div>'+bars(1)+'</div><div class="card"><div class="l">Mensual · por región · top clientes …</div><div style="height:70px;background:repeating-linear-gradient(90deg,#e8710a33 0 12px,#9334e633 12px 24px,#1e8e3e33 24px 36px)"></div></div></div>';
+  return h;
+ }
+ h+='<div class="tt fade">El ingreso cae 8,2% en octubre: el canal digital explica la caída</div>';
+ h+='<div class="cx">'+(lv>=8?'Una sola causa; corregirla a tiempo protege la meta del trimestre':'Octubre contra septiembre')+'</div>';
+ if(lv>=7)h+='<div><span class="chip">Periodo <b>Octubre</b></span><span class="chip">Región <b>Todas</b></span><span class="chip">Canal <b>Todos</b></span><span class="chip">Restablecer</span></div>';
+ if(lv===2){
+  h+='<div class="mg k12">'+['Ventas','Unidades','Ticket','Clientes','Margen','Descuentos','Devol.','Meta'].map(x=>`<div class="card"><div class="l">${x}</div><div class="v">…</div></div>`).join('')+'</div>';
+  h+='<div class="card" style="margin-top:10px">Gran idea: <b>una sola causa explica la caída; corregirla a tiempo protege la meta</b><span class="tag">decisión: dónde reasignar presupuesto</span></div>';
+  return h;
+ }
+ const src=lv>=3?'<span class="tag">origen ✓</span>':'';
+ h+='<div class="mg k3">'+
+  `<div class="card fade"><div class="l">Ingreso, S/ miles ${src}</div><div class="v">4.814</div><div class="c">Septiembre 5.244 · meta 5.270</div></div>`+
+  `<div class="card"><div class="l">Margen bruto</div><div class="v">31,0%</div><div class="c"><span class="dn">−1,4 pp</span> vs septiembre</div></div>`+
+  `<div class="card"><div class="l">Cumplimiento de meta</div><div class="v">91,3%</div><div class="c">Umbral 95,0%</div></div></div>`;
+ h+='<div class="rowc">';
+ h+='<div class="card'+(lv===6?' fade':'')+'"><div class="l">'+(lv>=6?'Digital explica −460 de −430':'Variación por canal, S/ miles')+'</div>'+bars(lv)+'</div>';
+ if(lv>=5){
+  h+='<div class="card'+(lv===5?' fade':'')+'"><div class="l">Por qué cae digital</div><ul class="why"><li>Caen los pedidos, no el ticket</li><li class="k">Cae la conversión; el tráfico se mantiene</li><li class="q">¿Algo externo? Pregunta abierta</li></ul>'+(lv>=8?'<div class="l" style="margin-top:8px">Proyección del trimestre</div>'+spark():'')+'</div>';
+ } else h+='<div class="card"><div class="l">Evolución mensual</div><svg viewBox="0 0 200 60" width="100%" height="64" aria-hidden="true"><path d="M5 40 L40 36 L75 38 L110 30 L150 28 L195 44" fill="none" stroke="var(--mgr)" stroke-width="2"/></svg></div>';
+ h+='</div>';
+ if(lv>=9)h+='<div class="close fade"><b>Hacer ya:</b> revisar la inversión en digital · métrica: ingreso digital semanal · umbral: vuelve a la banda de septiembre · dueño: gerente comercial · revisión: próximo cierre</div>';
+ if(lv>=4)h+='<div class="ft fade">Ingreso neto sin IGV, por fecha de facturación · fuente: ventas certificada · actualizado hoy 07:00 · octubre cerrado, sin pendientes</div>';
+ if(lv>=11)h+='<div class="qa fade"><span>✓ canales suman −430</span><span>✓ % reproducibles</span><span>✓ barras desde cero</span><span>✓ revisión de uso en 3 semanas</span></div>';
+ return h;
+}
+const P=[
+'Ármame un tablero de ventas con los datos de BigQuery.',
+'Antes de construir, esta es la decisión que va a apoyar: el gerente comercial decide cada mes, en la reunión de cierre, dónde reasignar el presupuesto comercial. Compara contra el mes anterior y contra la meta. Los KPIs son ingreso, margen y cumplimiento de meta. La gran idea: una sola causa explica la caída de octubre y corregirla a tiempo protege la meta. Es una pregunta de “por qué”, así que no te quedes en descriptivos. Rehaz el titular como una conclusión.',
+'Reduce el tablero a un titular que sea la conclusión, tres KPIs (ingreso, margen y cumplimiento de meta) y como máximo cinco módulos. Cada número con su comparación y su ventana. Declara los cálculos de variación y meta con su fórmula y marca el origen de cada KPI. Un número, un lugar: el delta va en el titular y no se repite en la tarjeta.',
+'Antes de calcular, lee las definiciones del conector y usa la consulta certificada de ventas si existe. Ingreso = venta neta sin IGV, por fecha de facturación; si el conector la define distinto, avísame antes de construir. Revisa si octubre está completo: cuenta los pendientes y simula una cota baja y una alta. Usa solo los datos; lo que dependa de información externa, déjalo como pregunta abierta. Pon definiciones, fuente y frescura en el pie.',
+'Explica la caída con una cadena de porqués. Primero el dónde (canal, región, categoría) y luego el porqué, hasta cinco niveles o hasta donde den los datos. En cada nivel prueba al menos una hipótesis alternativa y anota lo descartado. Comprueba que los canales sumen la variación total. Cada nivel con número, comparación y confianza.',
+'Revisa los gráficos: uno por pregunta, barras desde cero, sin 3D ni pie. Un solo acento para el canal que explica la caída y el resto en grises. Etiqueta directa en lugar de leyenda; quita gridlines y bordes que no aporten. El título de cada gráfico es su conclusión.',
+'Agrega como máximo tres filtros fijos (periodo, región y canal), cada uno con valor por defecto, estado visible y un botón de restablecer. Al filtrar, recalcula KPIs, gráficos y titular. El detalle por canal aparece solo cuando se pide. Explica con texto los estados de carga, error y vacío.',
+'Este tablero va a la dirección cada trimestre: conviértelo en estratégico. Primero escribe el storyboard en texto (títulos de módulos y el número que sostiene cada uno) y verifica la lógica vertical y horizontal. Agrega una proyección a seis meses con AI.FORECAST en la consulta: rango, línea punteada, y método, horizonte y ventana en el pie. Antes de llamar anomalía a la caída, compárala con el intervalo esperado.',
+'Cierra con acciones, no con un resumen. Ordénalas con la matriz urgente × importante. Cada acción con métrica, umbral, dueño y fecha de revisión. Lo que no explica la caída, decláralo fuera.',
+'Con el contenido congelado, aplica mi guía de estilo: tema oscuro, un solo acento #4C8DFF, verde y rojo solo para dirección, miles con punto y decimales con coma, moneda en el título del módulo y cabecera marca · área · cadencia.',
+'Antes de entregar, pasa la lista de control: porcentajes reproducibles, partes que suman el total, atribuciones sostenidas y ejes sin truncar. En la entrega, resume en una línea qué es y si vamos bien, lista tres supuestos y pregúntame quién lo va a usar y qué decisión apoya.'];
+const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+document.querySelectorAll('article.lv').forEach(a=>{const i=+a.dataset.l;
+ a.insertAdjacentHTML('beforeend',`<div class="prompt"><div class="ph"><span>Prompt del nivel ${i}</span><button class="cp" data-t="${esc(P[i-1])}">Copiar</button></div><p>${esc(P[i-1])}</p></div><button class="btn see" data-go="${i}">Ver el resultado en el tablero</button>`)});
+document.addEventListener('click',e=>{const b=e.target.closest('.cp');if(b){const t=b.dataset.t;const done=()=>{b.textContent='Copiado';setTimeout(()=>b.textContent='Copiar',1500)};try{navigator.clipboard.writeText(t).then(done,()=>{b.textContent='Selecciona y copia'})}catch(err){b.textContent='Selecciona y copia'}}
+ const g=e.target.closest('.see');if(g){show(+g.dataset.go);$('.stick').scrollIntoView({behavior:'smooth',block:'start'})}});
+$('#stairs').innerHTML=L.map((l,i)=>`<a href="#nivel-${i+1}" style="height:${18+i*8.2}%"><b>${i+1}</b><span>${l[0]}</span></a>`).join('');
+const rg=$('#rg');
+function show(n){
+ n=Math.max(1,Math.min(11,n));rg.value=n;
+ $('#ln').textContent=n;$('#lk').textContent='Nivel '+n+': '+L[n-1][3];
+ const m=$('#mock');m.classList.toggle('house',n>=10);m.innerHTML=mock(n);
+}
+rg.addEventListener('input',()=>show(+rg.value));
+$('#prev').onclick=()=>show(+rg.value-1);$('#next').onclick=()=>show(+rg.value+1);
+show(1);
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting&&innerWidth>980)show(+e.target.dataset.l)})},{rootMargin:'-40% 0px -55% 0px'});
+document.querySelectorAll('article.lv').forEach(a=>io.observe(a));
+$('#intake').innerHTML=[['Decisión','¿Dónde reasigno presupuesto comercial el próximo mes?'],['Audiencia','Gerente comercial'],['Cadencia','Mensual, en la reunión de cierre'],['Comparación','Contra el mes anterior y la meta'],['KPIs','Ingreso, margen y cumplimiento de meta'],['Acción','Si un canal baja del umbral, se revisa su inversión'],['Gran idea','Una sola causa explica la caída; corregirla a tiempo protege la meta'],['Técnica','Es un “¿por qué?”: drivers y cadena de porqués']].map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td></tr>`).join('');
+$('#defs').innerHTML=[['¿Bruta o neta?','Neta','bruta'],['¿Con o sin IGV?','Sin IGV','con IGV'],['¿Qué fecha?','Facturación','pedido']].map(d=>`<div><div class="q">${d[0]}</div><div class="a">${d[1]}</div><div class="x">${d[2]}</div></div>`).join('')+'<div style="grid-column:1/-1"><div class="q">¿Octubre está completo?</div><div class="a">Se cuentan los pendientes y se simulan dos cotas</div><div class="q">Si la conclusión cambia entre la cota baja y la alta, no hay conclusión: se reporta el rango.</div></div>';
+$('#rules').innerHTML=[['Filtros','Máximo tres, en un lugar fijo, con valor por defecto, estado visible y restablecer.'],['Recalcular todo','Al filtrar cambian KPIs, gráficos y titular: un número, un lugar.'],['Detalle bajo demanda','Primero el resumen; el desglose, cuando se pide. Una capa y reversible.'],['Estados','Carga, error y vacío con texto que dice qué hacer. Todo alcanzable con teclado.']].map(r=>`<div><b>${r[0]}</b><span>${r[1]}</span></div>`).join('');
+$('#prof').innerHTML=[['Sala de control','Operativo · alta densidad, estados con texto',['#0B0D10','#14171C','#F2F4F7','#4C8DFF'],'#0B0D10','#F2F4F7'],['Corporativo claro','Gerencial · sobrio, banda de marca',['#ffffff','#f3f4f6','#1f2937','#2563eb'],'#ffffff','#1f2937'],['Amigable','Audiencia amplia · mucho aire',['#fffdf8','#f2efe6','#2d2a26','#e07a5f'],'#fffdf8','#2d2a26'],['Terminal denso','Expertos · máxima densidad',['#000000','#111111','#d4d4d4','#22c55e'],'#000000','#d4d4d4']].map(p=>`<div style="background:${p[3]};color:${p[4]}"><b>${p[0]}</b><div style="font-size:13.5px;opacity:.8">${p[1]}</div><div class="sw">${p[2].map(c=>`<i style="background:${c}"></i>`).join('')}</div></div>`).join('');
+
+/* ---------- criterios ---------- */
+$('#crit').innerHTML=[
+['¿Qué decisión apoya?','Se escribe antes de dibujar. Ordena todo lo demás.'],
+['¿Qué debo mirar primero?','Jerarquía: un titular-conclusión y tres KPIs.'],
+['¿Esto es bueno o malo?','Cada número con comparación, meta o umbral.'],
+['¿Por qué pasó?','Cadena de porqués; lo externo, como pregunta abierta.'],
+['¿Puedo confiar en el número?','Definiciones, fuente, frescura y gráficos honestos.'],
+['¿Qué hago ahora?','Cierre con acción, umbral, dueño y fecha.']
+].map(c=>`<div><div class="q">${c[0]}</div><div class="sm mut">${c[1]}</div></div>`).join('');
+
+$('#caps').innerHTML=[
+['Datasets en vivo sobre conectores, certificadas primero','Decisión y KPIs'],
+['Cálculos declarados con fórmula visible','Contexto en cada número'],
+['Marcas de origen y panel de fuentes','Definiciones y confianza'],
+['Filtros como parámetros de la consulta','Interacción con criterio'],
+['Historia con scroll','Narrativa en tres actos'],
+['Pronóstico en la consulta o declarado','Reporte estratégico'],
+['Acceso por lector; looks claro, oscuro e impresión','Estilo y entrega']
+].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('');
+
+$('#flow').innerHTML=[
+['C','Conector','BigQuery u otra fuente, con sus definiciones.'],
+['Q','Consulta','Certificada si existe; solo lectura.'],
+['D','Dataset','Filas vivas que alimentan el tablero.'],
+['ƒ','Cálculo','Variación o meta, con su fórmula a la vista.'],
+['✓','Marca','Cada KPI ligado a su dataset y campo.'],
+['P','Página','Titular, KPIs y módulos en orden de lectura.'],
+['L','Lector','Ve los datos que su acceso le permite.']
+].map((f,i)=>`<div><div class="ic${i===3||i===4?' a':''}">${f[0]}</div><h4>${f[1]}</h4><p>${f[2]}</p></div>`).join('');
+
+/* ---------- utilidades de dibujo ---------- */
+function mk(tag,a,txt){const e=document.createElementNS(NS,tag);for(const k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;return e}
+const GO=[];
+function fig(id,draw){const box=$(id);const s=mk('svg',{});box.appendChild(s);const go=()=>{s.replaceChildren();draw(s,box.clientWidth,box.clientHeight)};const ro=new ResizeObserver(go);ro.observe(box);GO.push(go);return go}
+
+/* ---------- puente ---------- */
+fig('#wf',(s,W,H)=>{
+ const st=[['Sep',5244,'t'],...CH.map(c=>[c[0],c[1],'d']),['Oct',4814,'t']];
+ const lo=0,hi=5600,m={l:8,r:8,t:28,b:40};
+ const n=st.length,bw=(W-m.l-m.r)/n,y=v=>m.t+(hi-v)/(hi-lo)*(H-m.t-m.b);
+ const ink=css('--ink'),mut=css('--mut');
+ let run=0;
+ st.forEach((p,i)=>{
+  let a,b,col;
+  if(p[2]==='t'){a=lo;b=p[1];run=p[1];col=css('--grey')}
+  else{a=run;b=run+p[1];run=b;col=p[1]<0?css('--bad'):css('--good')}
+  const x=m.l+i*bw+bw*.15,w=bw*.7,top=y(Math.max(a,b)),hgt=Math.max(2,Math.abs(y(a)-y(b)));
+  s.appendChild(mk('rect',{x,y:top,width:w,height:hgt,fill:col,'fill-opacity':p[2]==='t'?1:.8,rx:2}));
+  s.appendChild(mk('text',{x:x+w/2,y:top-8,'text-anchor':'middle','font-size':W<520?11:13,fill:ink,'font-weight':600},p[2]==='t'?th(p[1]):fmt(p[1])));
+  s.appendChild(mk('text',{x:x+w/2,y:H-m.b+20,'text-anchor':'middle','font-size':W<520?10.5:13,fill:mut},W<520&&p[0].length>7?p[0].slice(0,5)+'.':p[0]));
+ });
+});
+
+/* ---------- atención ---------- */
+let accent=false;
+function att(){
+ const mx=460;
+ const rows=CH.map((c,i)=>{
+  const col=accent?(i===0?css('--clay'):css('--grey')):RB[i];
+  return `<div style="display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:10px;align-items:center;margin:12px 0"><span style="${accent&&i===0?'font-weight:600':''}">${c[0]}</span><span style="display:flex;align-items:center;gap:8px"><i style="display:block;height:22px;width:${Math.abs(c[1])/mx*80}%;background:${col};border-radius:2px"></i><span class="sm" style="white-space:nowrap">${fmt(c[1])}</span></span></div>`}).join('');
+ const t=accent?'Digital explica casi toda la caída: −460 de −430':'Variación por canal';
+ const leg=accent?'':'<div class="sm mut" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:8px">'+CH.map((c,i)=>`<span><i style="display:inline-block;width:10px;height:10px;background:${RB[i]};margin-right:4px"></i>${c[0]}</span>`).join('')+'</div>';
+ const grid=accent?'':'background-image:repeating-linear-gradient(90deg,var(--ln) 0 1px,transparent 1px 60px);';
+ $('#att').innerHTML=`<div style="font-weight:600;margin-bottom:6px">${t}</div><div class="sm mut">S/ miles, octubre contra septiembre</div><div style="${grid}padding:4px 0">${rows}</div>${leg}`;
+ $('#bA').setAttribute('aria-pressed',!accent);$('#bB').setAttribute('aria-pressed',accent);
+}
+$('#bA').onclick=()=>{accent=false;att()};$('#bB').onclick=()=>{accent=true;att()};att();
+
+/* ---------- arco ---------- */
+fig('#arc',(s,W,H)=>{
+ const ink=css('--ink'),mut=css('--mut'),clay=css('--clay'),ln=css('--ln');
+ const p=[[.08,.6],[.5,.36],[.92,.55]].map(q=>[q[0]*W,q[1]*H]);
+ s.appendChild(mk('path',{d:`M${p[0][0]},${p[0][1]} C${W*.25},${H*.1} ${W*.4},${H*.15} ${p[1][0]},${p[1][1]} S${W*.8},${H*.5} ${p[2][0]},${p[2][1]}`,fill:'none',stroke:ln,'stroke-width':3}));
+ const A=[['Inicio','Contexto y tensión: el titular','“El ingreso cae 8,2%”'],['Desarrollo','La evidencia, módulo a módulo','“Digital cae 460; el resto compensa 30”'],['Cierre','La acción, con umbral y dueño','“Revisar la inversión en digital”']];
+ const sm=W<620;
+ p.forEach((q,i)=>{
+  s.appendChild(mk('circle',{cx:q[0],cy:q[1],r:9,fill:i===2?clay:css('--bg'),stroke:i===2?clay:ink,'stroke-width':2}));
+  const anc=i===0?'start':i===2?'end':'middle',x=i===0?q[0]-8:i===2?q[0]+8:q[0];
+  const ty=i===1?q[1]-66:q[1]+30;
+  s.appendChild(mk('text',{x,y:ty,'text-anchor':anc,'font-size':sm?16:20,fill:ink,'font-family':'EB Garamond,serif','font-weight':600},A[i][0]));
+  s.appendChild(mk('text',{x,y:ty+20,'text-anchor':anc,'font-size':sm?11.5:13.5,fill:mut},sm?A[i][2].replace(/[“”]/g,'').slice(0,26):A[i][1]));
+  if(!sm)s.appendChild(mk('text',{x,y:ty+38,'text-anchor':anc,'font-size':13.5,fill:ink,'font-style':'italic'},A[i][2]));
+ });
+});
+
+/* ---------- tipos ---------- */
+$('#types').innerHTML=[
+['Operativo','Hoy, por turno o día','Solo pasado','Sin proyección',100,0],
+['Gerencial','Mensual','Pasado y cierre del periodo','A lo sumo el cierre proyectado del mes',85,15],
+['Estratégico','Trimestral, para la dirección','Atrás y adelante','Proyección completa con rango',60,40]
+].map((t,i)=>`<div class="${i===2?'on':''}"><h3 style="margin:0">${t[0]}</h3><div class="sm mut">${t[1]}</div><div class="tl"><i class="pa" style="width:${t[4]}%"></i><i class="fu" style="width:${t[5]}%"></i></div><div class="sm">${t[2]} · <b>${t[3]}</b></div></div>`).join('');
+
+/* ---------- forecast ---------- */
+const FR=[100,102,101,105,108,106,111,114,112,117,121,119];
+const FP=[[122,116,128],[125,116,134],[128,117,139],[131,118,144],[134,119,149],[137,120,154]];
+let ftest=false;
+const drawFc=fig('#fc',(s,W,H)=>{
+ const ink=css('--ink'),mut=css('--mut'),clay=css('--clay'),grey=css('--grey'),bad=css('--bad');
+ const m={l:10,r:46,t:24,b:30},n=18,x=i=>m.l+i*(W-m.l-m.r)/(n-1),lo=95,hi=158,y=v=>m.t+(hi-v)/(hi-lo)*(H-m.t-m.b);
+ let realPts=FR.map((v,i)=>[x(i),y(v)]);
+ if(ftest){
+  // prueba: el modelo se entrena hasta M9 y se compara M10-M12
+  const ex=[[115,109,121],[118,110,126],[120,111,129]];
+  const band=ex.map((e,k)=>`${x(9+k)},${y(e[2])}`).join(' L')+' L'+[...ex].reverse().map((e,k)=>`${x(11-k)},${y(e[1])}`).join(' L');
+  s.appendChild(mk('path',{d:`M${x(8)},${y(FR[8])} L${band} L${x(8)},${y(FR[8])} Z`,fill:clay,'fill-opacity':.15}));
+  s.appendChild(mk('path',{d:`M${x(8)},${y(FR[8])} `+ex.map((e,k)=>`L${x(9+k)},${y(e[0])}`).join(' '),fill:'none',stroke:clay,'stroke-width':2,'stroke-dasharray':'6 4'}));
+  s.appendChild(mk('line',{x1:x(8),x2:x(8),y1:m.t,y2:H-m.b,stroke:grey,'stroke-dasharray':'3 4'}));
+  s.appendChild(mk('text',{x:x(8)-6,y:m.t+10,'text-anchor':'end','font-size':12.5,fill:mut},'Entrenado hasta aquí'));
+ } else {
+  const pts=[[11,FR[11],FR[11],FR[11]],...FP.map((p,k)=>[12+k,...p])];
+  const band=pts.map(p=>`${x(p[0])},${y(p[3])}`).join(' L')+' L'+[...pts].reverse().map(p=>`${x(p[0])},${y(p[2])}`).join(' L');
+  s.appendChild(mk('path',{d:'M'+band+' Z',fill:clay,'fill-opacity':.16}));
+  s.appendChild(mk('path',{d:'M'+pts.map(p=>`${x(p[0])},${y(p[1])}`).join(' L'),fill:'none',stroke:clay,'stroke-width':2,'stroke-dasharray':'6 4'}));
+  s.appendChild(mk('line',{x1:x(11),x2:x(11),y1:m.t,y2:H-m.b,stroke:grey,'stroke-dasharray':'3 4'}));
+  s.appendChild(mk('text',{x:x(11)-6,y:m.t+10,'text-anchor':'end','font-size':12.5,fill:mut},'Real'));
+  s.appendChild(mk('text',{x:x(11)+6,y:m.t+10,'font-size':12.5,fill:clay},'Proyección'));
+  const e=FP[5];
+  s.appendChild(mk('text',{x:x(17)+6,y:y(e[2])+4,'font-size':12.5,fill:ink},e[2]));
+  s.appendChild(mk('text',{x:x(17)+6,y:y(e[1])+4,'font-size':12.5,fill:ink},e[1]));
+ }
+ s.appendChild(mk('path',{d:'M'+realPts.map(p=>p.join(',')).join(' L'),fill:'none',stroke:grey,'stroke-width':2.5}));
+ realPts.forEach((p,i)=>s.appendChild(mk('circle',{cx:p[0],cy:p[1],r:i>=9&&ftest?4.5:2.5,fill:i>=9&&ftest?ink:grey})));
+ s.appendChild(mk('line',{x1:m.l,x2:W-m.r,y1:H-m.b,y2:H-m.b,stroke:css('--ln')}));
+ [0,6,12,17].forEach(i=>s.appendChild(mk('text',{x:x(i),y:H-10,'text-anchor':'middle','font-size':12,fill:mut},'M'+(i+1))));
+});
+function setF(t){ftest=t;$('#fP').setAttribute('aria-pressed',!t);$('#fT').setAttribute('aria-pressed',t);
+ $('#fcn').textContent=t?'Los tres últimos meses reales caen dentro del intervalo esperado: la variación no es una anomalía. Serie inventada para ilustrar.':'Índice, primer mes = 100. A seis meses el rango va de 120 a 154: el cierre debe funcionar en todo ese rango. Serie inventada para ilustrar.';drawFc()}
+$('#fP').onclick=()=>setF(false);$('#fT').onclick=()=>setF(true);setF(false);
+
+/* ---------- ciclo ---------- */
+fig('#cyc',(s,W,H)=>{
+ const ink=css('--ink'),mut=css('--mut'),clay=css('--clay'),ln=css('--ln');
+ const cx=W/2,cy=H/2,R=Math.min(W,H)/2-56;
+ s.appendChild(mk('circle',{cx,cy,r:R,fill:'none',stroke:ln,'stroke-width':3,'stroke-dasharray':'2 8','stroke-linecap':'round'}));
+ const N=[['Recolectar','brief y datos'],['Analizar','porqués y forecast'],['Visualizar','el tablero'],['Actuar','dueño y fecha'],['Monitorear','¿se usa?']];
+ N.forEach((n,i)=>{
+  const a=-Math.PI/2+i*2*Math.PI/5,x=cx+R*Math.cos(a),y=cy+R*Math.sin(a);
+  s.appendChild(mk('circle',{cx:x,cy:y,r:30,fill:i===3?clay:css('--bg'),stroke:i===3?clay:ink,'stroke-width':2}));
+  s.appendChild(mk('text',{x,y:y+5,'text-anchor':'middle','font-size':14,'font-weight':600,fill:i===3?'#fff':ink},i+1));
+  const out=y<cy-10?-42:48;
+  s.appendChild(mk('text',{x,y:y+out,'text-anchor':'middle','font-size':15,'font-weight':600,fill:ink},n[0]));
+  s.appendChild(mk('text',{x,y:y+out+17,'text-anchor':'middle','font-size':12.5,fill:mut},n[1]));
+ });
+ s.appendChild(mk('text',{x:cx,y:cy-4,'text-anchor':'middle','font-size':W<520?17:21,fill:ink,'font-family':'EB Garamond,serif'},'Las preguntas abiertas'));
+ s.appendChild(mk('text',{x:cx,y:cy+18,'text-anchor':'middle','font-size':W<520?17:21,fill:ink,'font-family':'EB Garamond,serif'},'abren el siguiente brief'));
+});
+
+/* ---------- fases ---------- */
+$('#ph').innerHTML=[['Intake','niveles 1–2'],['Datos a insights','4–5, 8'],['Tipo y narrativa','8'],['Arquitectura','3'],['Gráficos','6'],['Cierre','9'],['Estilo','10'],['Autoevaluación','11'],['Entrega','7, 11']]
+ .map((f,i)=>`<div><span class="sm mut">Fase ${i+1}</span><b>${f[0]}</b><span class="sm mut">${f[1]}</span></div>`).join('');
+
+/* ---------- lista de control ---------- */
+const CK=[['Bloqueantes',['Cada porcentaje se reproduce con las cifras en pantalla','Las partes suman el total','Cada atribución del titular se sostiene con un dato visible','Ningún eje truncado; barras desde cero','Definiciones visibles y alineadas al conector','Ningún periodo incompleto comparado como completo']],
+['Importantes',['El titular es una conclusión','Un número, un lugar','Cada número con comparación y ventana','Un solo acento; verde y rojo solo para dirección','Los títulos de módulos cuentan la historia','El cierre tiene acción, métrica, umbral, dueño y fecha','La proyección se distingue y muestra un rango']],
+['Finos',['Formato de números consistente','Etiquetas directas en lugar de leyendas','Estados de carga, error y vacío explicados','Vista de impresión y ancho reducido revisados']]];
+let st={};try{st=JSON.parse(localStorage.getItem('chk-tablero')||'{}')}catch(e){}
+let k=0;
+$('#chk').innerHTML=CK.map(g=>`<div class="grp">${g[0]}</div>`+g[1].map(t=>{const id='c'+(k++);return `<label><input type="checkbox" id="${id}"${st[id]?' checked':''}><span>${t}</span></label>`}).join('')).join('');
+const boxes=[...document.querySelectorAll('#chk input')];
+function upd(){const d=boxes.filter(b=>b.checked).length;$('#mt').style.width=(d/boxes.length*100)+'%';$('#mtx').textContent=`${d} de ${boxes.length} revisados`;
+ const o={};boxes.forEach(b=>{if(b.checked)o[b.id]=1});try{localStorage.setItem('chk-tablero',JSON.stringify(o))}catch(e){}}
+boxes.forEach(b=>b.addEventListener('change',upd));$('#rs').onclick=()=>{boxes.forEach(b=>b.checked=false);upd()};upd();
+
+/* ---------- glosario ---------- */
+$('#gl').innerHTML=[
+['Gran idea','Frase completa con tu punto de vista y lo que está en juego'],
+['1-3-5','Un titular, tres KPIs, cinco módulos como máximo'],
+['Un número, un lugar','Cada dato aparece una vez, con un solo valor'],
+['Cadena de porqués','“¿Por qué?” sobre cada respuesta, hasta donde den los datos'],
+['Pregunta abierta','Hipótesis que requiere información externa, dejada como pregunta'],
+['Periodo incompleto','Periodo reciente con datos aún censurados; se reporta con cotas'],
+['Prueba de anomalía','Comparar lo real con lo esperado y su intervalo'],
+['Storyboard','Títulos de módulos en orden, con el número que sostiene cada uno'],
+['Cálculo declarado','Cálculo con su fórmula visible para el lector'],
+['Marca de origen','Liga un número a su dataset y campo'],
+['Consulta certificada','Consulta aprobada por el equipo de datos']
+].map(g=>`<dt>${g[0]}</dt><dd>${g[1]}</dd>`).join('');
+
+/* redibujar al cambiar de tema */
+const themeObs=new MutationObserver(()=>{att();GO.forEach(g=>g())});themeObs.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+}
+</script>
+</body>
+</html>
