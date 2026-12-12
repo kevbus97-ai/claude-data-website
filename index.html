@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cómo construir un tablero efectivo</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@600&display=swap" rel="stylesheet">
 <style>
 /* VOICE: material de clase, sereno y preciso; cada visual explica un concepto.
    IDEA: un tablero de ventas en obra: se ensambla nivel a nivel ante el lector.
@@ -153,10 +153,33 @@ footer{padding:28px max(5vw,16px);font-size:13.5px;color:var(--mut);border-top:1
 .prompt p{margin:0;font-size:15.5px;max-width:none}
 .cp{min-height:36px;padding:0 12px;border:1px solid var(--ln);border-radius:8px;background:var(--sf);font-size:13.5px;font-weight:500;color:var(--ink)}
 .cp:hover{border-color:var(--ink)}
+.cmd{display:inline-block;font:600 13.5px/1.6 "JetBrains Mono",Menlo,monospace;color:var(--clay);border:1.5px solid var(--clay);border-radius:6px;padding:0 8px;margin-left:8px;white-space:nowrap}
+.prompt.cp2{border-left-color:var(--ink);background:var(--sf)}.alt .prompt.cp2{background:var(--bg)}
+.prompt.cp2 .ph{color:var(--ink)}.prompt.cp2 p{font-family:"JetBrains Mono",Menlo,monospace;font-size:14.5px;line-height:1.6}
+.tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media(max-width:820px){.tools{grid-template-columns:minmax(0,1fr)}}
+.tools>div{background:var(--bg);border:1px solid var(--ln);border-radius:12px;padding:20px}
+.tools h3{margin-bottom:12px}.tools .c{font:600 16px "JetBrains Mono",Menlo,monospace;color:var(--clay);display:block;margin-top:12px}
+.tools .lv2{font-size:13.5px;color:var(--mut)}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--ln);border:1px solid var(--ln);border-radius:12px;overflow:hidden;margin:20px 0 28px}
+@media(max-width:760px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kpis>div{background:var(--bg);padding:16px 18px}.kpis b{display:block;font:500 clamp(24px,3vw,32px)/1.1 "EB Garamond",serif;color:var(--ink)}.kpis span{font-size:13.5px;color:var(--mut)}
+.star{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(0,1fr);gap:14px;align-items:center;margin:8px 0 28px}
+@media(max-width:760px){.star{grid-template-columns:minmax(0,1fr)}}
+.star .col{display:grid;gap:14px}
+.tb{border:1px solid var(--ln);border-radius:10px;background:var(--bg);padding:12px 14px;position:relative}
+.tb.f{border:2px solid var(--clay)}
+.tb code{font:600 14.5px "JetBrains Mono",Menlo,monospace;color:var(--ink);overflow-wrap:anywhere}.tb.f code{color:var(--clay)}
+.tb .g{display:block;font-size:13.5px;color:var(--mut);margin-top:2px}
+.tb .k{display:inline-block;margin-top:6px;font:500 12.5px "JetBrains Mono",Menlo,monospace;color:var(--mut);border:1px dashed var(--ln);border-radius:4px;padding:0 6px}
+.rules2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(max-width:700px){.rules2{grid-template-columns:minmax(0,1fr)}}
+.rules2>div{border-left:3px solid var(--clay);background:var(--sf);border-radius:0 8px 8px 0;padding:12px 14px}
+.rules2 b{display:block}.rules2 code{font:500 13.5px "JetBrains Mono",Menlo,monospace;color:var(--clay)}.rules2 span{font-size:14.5px;color:var(--mut)}
 .see{display:none;margin-top:10px}@media(max-width:980px){.see{display:inline-flex;align-items:center}}
 .defs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 @media(max-width:600px){.defs{grid-template-columns:minmax(0,1fr)}}
-.defs div{background:var(--bg);border:1px solid var(--ln);border-radius:10px;padding:12px}.defs .q{font-size:13.5px;color:var(--mut)}.defs .a{font-weight:600}
+.defs>div{background:var(--bg);border:1px solid var(--ln);border-radius:10px;padding:12px}.defs .q{font-size:13.5px;color:var(--mut)}.defs .a{font-weight:600}
 .defs .x{font-size:13.5px;color:var(--mut);text-decoration:line-through}
 .rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 @media(max-width:600px){.rules{grid-template-columns:minmax(0,1fr)}}
@@ -176,14 +199,14 @@ footer{padding:28px max(5vw,16px);font-size:13.5px;color:var(--mut);border-top:1
 <div class="in">
  <div class="kick">Material de clase · Claude Data</div>
  <h1>Un buen tablero no se dibuja: se construye concepto a concepto</h1>
- <p class="mut" style="font-size:18px">El objetivo es explotar las capacidades de Claude Data. El argumento: se logra aplicando, uno a uno, los conceptos que hacen bueno a un tablero. Partimos de “arma un tablero de ventas” y subimos once escalones, cada uno con el prompt que produce su resultado.</p>
+ <p class="mut" style="font-size:18px">El objetivo es explotar las capacidades de Claude Data. El argumento: se logra aplicando, uno a uno, los conceptos que hacen bueno a un tablero. Partimos de “arma un tablero de ventas” y subimos once escalones, cada uno con el prompt que produce su resultado y el comando del plugin de datos que lo apoya.</p>
  <div class="stairs" id="stairs" aria-label="Los once niveles"></div>
  <p class="sm mut">Cada escalón activa más capacidades de Claude Data. Toca uno para ir a su nivel.</p>
 </div>
 </header>
 
 <nav class="scroll" aria-label="Secciones">
- <a href="#claude-data">Claude Data</a><a href="#bueno">Qué lo hace bueno</a><a href="#nivel-1">Nivel 1</a><a href="#nivel-2">2 · Decisión</a><a href="#nivel-3">3 · Jerarquía</a><a href="#nivel-4">4 · Datos</a><a href="#nivel-5">5 · Porqués</a><a href="#nivel-6">6 · Atención</a><a href="#nivel-7">7 · Interacción</a><a href="#nivel-8">8 · Narrativa y forecast</a><a href="#nivel-9">9 · Acción</a><a href="#nivel-10">10 · Estilo</a><a href="#nivel-11">11 · QA</a><a href="#skill">La skill</a><a href="#control">Control</a><a href="#glosario">Glosario</a>
+ <a href="#claude-data">Claude Data</a><a href="#herramientas">Herramientas</a><a href="#bueno">Qué lo hace bueno</a><a href="#fuente">La fuente</a><a href="#nivel-1">Nivel 1</a><a href="#nivel-2">2 · Decisión</a><a href="#nivel-3">3 · Jerarquía</a><a href="#nivel-4">4 · Datos</a><a href="#nivel-5">5 · Porqués</a><a href="#nivel-6">6 · Atención</a><a href="#nivel-7">7 · Interacción</a><a href="#nivel-8">8 · Narrativa y forecast</a><a href="#nivel-9">9 · Acción</a><a href="#nivel-10">10 · Estilo</a><a href="#nivel-11">11 · QA</a><a href="#skill">La skill</a><a href="#control">Control</a><a href="#glosario">Glosario</a>
 </nav>
 
 <section class="band alt" id="claude-data"><div class="in">
@@ -200,15 +223,85 @@ footer{padding:28px max(5vw,16px);font-size:13.5px;color:var(--mut);border-top:1
  <div class="flow" id="flow"></div>
 </div></section>
 
-<section class="band" id="bueno"><div class="in">
- <div class="kick">Parte 2 · El criterio</div>
+<section class="band" id="herramientas"><div class="in">
+ <div class="kick">Parte 2 · La caja de herramientas</div>
+ <h2>Seis comandos acompañan la construcción, en tres actos</h2>
+ <p class="mut">Son comandos del plugin de datos, no de Claude Data. Claude Data es donde vive el tablero; los comandos son las herramientas para llegar a él. En cada nivel verás cuál entra y con qué pedido.</p>
+ <div class="tools" id="tools"></div>
+</div></section>
+
+<section class="band alt" id="bueno"><div class="in">
+ <div class="kick">Parte 3 · El criterio</div>
  <h2>Un tablero es bueno cuando responde seis preguntas sin que el lector las haga</h2>
  <p class="mut">Un tablero existe para cambiar una decisión. Si nadie decide nada distinto después de verlo, es un inventario de métricas. Cada pregunta se responde en uno o más niveles de la escalera.</p>
  <div class="crit" id="crit"></div>
 </div></section>
 
+<section class="band" id="fuente"><div class="in">
+ <div class="kick">Parte 4 · La fuente</div>
+ <h2>Trabajamos con datos reales: el marketplace Olist, en BigQuery</h2>
+ <div class="two">
+  <div>
+   <p>El caso usa el <a href="https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce">Brazilian E-Commerce Public Dataset by Olist</a>, publicado en Kaggle. Son pedidos reales y anonimizados de Olist, un marketplace brasileño que conecta a pequeños vendedores con los grandes canales de venta en línea. Trae clientes, vendedores, productos, pagos y reseñas.</p>
+   <p>Para la clase lo cargamos en BigQuery como un modelo estrella listo para analizar: el dataset <code>olist_mart</code>, con tres tablas de hechos y tres dimensiones. Claude Data lo consulta en vivo con el conector de BigQuery.</p>
+  </div>
+  <div>
+   <p class="note">La licencia del dataset es CC BY-NC-SA 4.0: se puede usar con fines no comerciales y citando la fuente. La moneda es el real brasileño (R$) y los textos de categorías vienen en portugués.</p>
+  </div>
+ </div>
+ <div class="kpis">
+  <div><b>99.092</b><span>pedidos · 97.910 válidos</span></div>
+  <div><b>R$ 15,7 M</b><span>ingreso de pedidos válidos</span></div>
+  <div><b>20 meses</b><span>del 5 de enero de 2017 al 31 de agosto de 2018</span></div>
+  <div><b>95.774</b><span>clientes únicos en 27 estados</span></div>
+  <div><b>3.095</b><span>vendedores</span></div>
+  <div><b>32.951</b><span>productos en 73 categorías</span></div>
+  <div><b>112.279</b><span>líneas de pedido</span></div>
+  <div><b>103.520</b><span>registros de pago</span></div>
+ </div>
+ <h3>El modelo: un pedido en el centro</h3>
+ <p class="mut">Cada caja es una tabla de <code>olist_mart</code>, con su grano y la llave que la une al resto. Los hechos van en arcilla.</p>
+ <div class="star" role="img" aria-label="Modelo estrella de olist_mart">
+  <div class="col">
+   <div class="tb"><code>dim_customers</code><span class="g">Un registro por pedido: el cliente real es <code>customer_unique_id</code></span><span class="k">customer_id</span></div>
+  </div>
+  <div class="col">
+   <div class="tb f"><code>fct_orders</code><span class="g">Un pedido por fila. Validez, entrega, ingreso y pagos al grano del pedido</span><span class="k">order_id</span></div>
+   <div class="tb f"><code>fct_order_items</code><span class="g">Una línea por ítem. Fuente de ingreso por categoría y vendedor</span><span class="k">order_id · product_id · seller_id</span></div>
+   <div class="tb f"><code>fct_payments</code><span class="g">Un medio de pago por fila</span><span class="k">order_id</span></div>
+  </div>
+  <div class="col">
+   <div class="tb"><code>dim_products</code><span class="g">Un producto por fila, con categoría y medidas</span><span class="k">product_id</span></div>
+   <div class="tb"><code>dim_sellers</code><span class="g">Un vendedor por fila, con ciudad y estado</span><span class="k">seller_id</span></div>
+  </div>
+ </div>
+ <h3>Reglas que ya trae el conector</h3>
+ <p class="mut">Las descripciones de tablas y columnas en BigQuery definen el negocio. Claude Data las lee antes de calcular: es el nivel 4 de la escalera, “se pregunta al conector”.</p>
+ <div class="rules2">
+  <div><b>Pedido válido</b><code>is_valid_order</code><span> · cuenta como venta si no está cancelado ni indisponible. Todo ingreso se filtra con ella.</span></div>
+  <div><b>Ingreso</b><code>order_value</code><span> · precio de los ítems más flete, al grano del pedido. Por línea, <code>item_value</code>.</span></div>
+  <div><b>Mes</b><code>order_month</code><span> · primer día del mes de compra; se usa para todo agregado mensual.</span></div>
+  <div><b>Contar pedidos</b><code>order_id</code><span> · nunca con <code>items_count</code>, que cuenta líneas.</span></div>
+  <div><b>Atraso</b><code>is_late</code><span> · tasa = pedidos atrasados entre pedidos entregados.</span></div>
+  <div><b>Pagos</b><code>payment_value</code><span> · puede diferir de <code>order_value</code>; no se suman como ingreso.</span></div>
+ </div>
+ <h3 style="margin-top:28px">Definiciones de la clase</h3>
+ <table class="stack"><thead><tr><th>Concepto</th><th>Cómo lo usamos</th></tr></thead><tbody>
+  <tr><td><b>Ingreso</b></td><td>Suma de <code>order_value</code> de pedidos válidos, en R$</td></tr>
+  <tr><td><b>Periodo</b></td><td>Mes de compra (<code>order_month</code>) contra el mes anterior</td></tr>
+  <tr><td><b>Región</b></td><td>Estados del cliente agrupados en cinco: São Paulo · Sudeste sin SP (RJ, MG, ES) · Sur (PR, SC, RS) · Nordeste (BA, PE, CE, PB, RN, AL, SE, PI, MA) · Norte y Centro-Oeste (el resto)</td></tr>
+  <tr><td><b>Cliente</b></td><td><code>customer_unique_id</code>, porque <code>customer_id</code> cambia en cada pedido</td></tr>
+ </tbody></table>
+ <h3 style="margin-top:28px">Antes de usarla</h3>
+ <ul>
+  <li>610 productos no tienen categoría y 762 pedidos no tienen reseña: decláralos en el pie, no los descartes en silencio.</li>
+  <li>El último mes del dataset hay que perfilarlo antes de compararlo. Lo hacemos en la fase de análisis, con <code>/explore-data</code>.</li>
+  <li>Para replicar el caso: descarga el dataset de Kaggle, cárgalo en tu proyecto y apunta el conector a <code>&lt;tu-proyecto&gt;.olist_mart</code>.</li>
+ </ul>
+</div></section>
+
 <section class="band alt" id="escalera"><div class="in">
- <div class="kick">Parte 3 · El caso</div>
+ <div class="kick">Parte 5 · El caso</div>
  <h2>Un tablero de ventas en once niveles</h2>
  <p class="mut">Lee cada nivel y el tablero simulado cambia contigo (en el celular, con el botón “Ver el resultado”). Cada prompt se envía como un turno nuevo en la misma conversación, sobre el resultado del nivel anterior.</p>
  <div class="scrolly">
@@ -270,6 +363,15 @@ footer{padding:28px max(5vw,16px);font-size:13.5px;color:var(--mut);border-top:1
 <article class="lv" id="nivel-7" data-l="7">
  <div class="ln">Nivel 7</div><h3>Interacción: solo la que cambia una decisión</h3>
  <div class="rules" id="rules"></div>
+ <h3 style="margin-top:28px;font-size:22px">/build-dashboard entrega una foto; Claude Data, un tablero vivo</h3>
+ <table class="stack"><thead><tr><th></th><th>/build-dashboard</th><th>Claude Data</th></tr></thead><tbody>
+ <tr><td><b>Datos</b></td><td>Incrustados al construir</td><td>Consultas en vivo al abrir</td></tr>
+ <tr><td><b>Origen de cada número</b></td><td>No se ve</td><td>Marcado y verificable</td></tr>
+ <tr><td><b>Cálculos</b></td><td>Dentro del código</td><td>Declarados, con fórmula visible</td></tr>
+ <tr><td><b>Acceso</b></td><td>Quien tenga el archivo</td><td>Cada lector, según su permiso</td></tr>
+ <tr><td><b>Cuándo usarlo</b></td><td>Algo rápido, para compartir una vez</td><td>Tableros recurrentes que deciden</td></tr>
+ </tbody></table>
+ <p class="sm mut" style="margin-top:8px">Misma pregunta, distinto alcance: el criterio decide cuál usar.</p>
 </article>
 
 <article class="lv" id="nivel-8" data-l="8">
@@ -328,7 +430,7 @@ footer{padding:28px max(5vw,16px);font-size:13.5px;color:var(--mut);border-top:1
 </div></section>
 
 <section class="band" id="skill"><div class="in">
- <div class="kick">Parte 4 · Al final, la skill</div>
+ <div class="kick">Parte 6 · Al final, la skill</div>
  <h2>Once prompts condensados en una skill: basta con pedir el tablero</h2>
  <p>La skill <code>dashboard-creator-html</code> no agrega ideas: guarda las de los once niveles y las agrupa en nueve fases. Con ella activa, el pedido del nivel 1 recorre la escalera completa, y lo primero que hace Claude es preguntar qué decisión va a apoyar el tablero.</p>
  <div class="phases" id="ph"></div>
@@ -450,8 +552,22 @@ const P=[
 'Con el contenido congelado, aplica mi guía de estilo: tema oscuro, un solo acento #4C8DFF, verde y rojo solo para dirección, miles con punto y decimales con coma, moneda en el título del módulo y cabecera marca · área · cadencia.',
 'Antes de entregar, pasa la lista de control: porcentajes reproducibles, partes que suman el total, atribuciones sostenidas y ejes sin truncar. En la entrega, resume en una línea qué es y si vamos bien, lista tres supuestos y pregúntame quién lo va a usar y qué decisión apoya.'];
 const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+const CM={
+1:[['/analyze','/analyze ¿Cuánto vendimos en octubre y cómo se compara con septiembre?']],
+3:[['/write-query','/write-query Ingreso, margen bruto y cumplimiento de meta de octubre y septiembre en BigQuery, con la variación y su fórmula.']],
+4:[['/explore-data','/explore-data Tabla de ventas: grano, nulos, duplicados y qué tan completo está octubre (pedidos sin facturar y devoluciones pendientes).'],['/write-query','/write-query Ingreso neto sin IGV por fecha de facturación, usando la consulta certificada si existe.']],
+5:[['/analyze','/analyze ¿Qué explica la caída del ingreso de octubre? Descompón por canal, región y categoría, y descarta hipótesis con los datos.']],
+6:[['/create-viz','/create-viz Variación por canal de octubre contra septiembre: prueba barras ordenadas, barra divergente y puente, con un solo acento en el canal que explica la caída.']],
+7:[['/build-dashboard','/build-dashboard Versión rápida del tablero para compartir hoy: tres KPIs, variación por canal y filtros de periodo, región y canal.']],
+8:[['/write-query','/write-query Pronóstico de ingreso semanal a 26 semanas con AI.FORECAST en BigQuery, con intervalo de confianza al 90%, entrenado hasta antes de octubre.']],
+11:[['/validate','/validate Revisa el tablero antes de enviarlo a la dirección: metodología, que los canales sumen la variación, porcentajes reproducibles y que las conclusiones se sostengan.']]};
+$('#tools').innerHTML=[['Explorar',[['/explore-data','Perfila la tabla: grano, nulos, duplicados y periodos incompletos.','Nivel 4'],['/analyze','Responde preguntas puntuales y busca qué explica una variación.','Niveles 1 y 5']]],
+['Construir',[['/write-query','SQL optimizado para KPIs, segmentos y forecast.','Niveles 3, 4 y 8'],['/create-viz','Prueba formas de gráfico en Python antes de elegir.','Nivel 6'],['/build-dashboard','Tablero HTML autocontenido, rápido de compartir.','Nivel 7, como contraste']]],
+['Verificar',[['/validate','Revisa metodología, cifras y conclusiones antes de compartir.','Nivel 11']]]]
+ .map((g,i)=>`<div><h3>${i+1} · ${g[0]}</h3>`+g[1].map(c=>`<span class="c">${c[0]}</span><div>${c[1]}</div><div class="lv2">${c[2]}</div>`).join('')+'</div>').join('');
 document.querySelectorAll('article.lv').forEach(a=>{const i=+a.dataset.l;
- a.insertAdjacentHTML('beforeend',`<div class="prompt"><div class="ph"><span>Prompt del nivel ${i}</span><button class="cp" data-t="${esc(P[i-1])}">Copiar</button></div><p>${esc(P[i-1])}</p></div><button class="btn see" data-go="${i}">Ver el resultado en el tablero</button>`)});
+ (CM[i]||[]).forEach(c=>{a.querySelector('.ln').insertAdjacentHTML('beforeend',`<span class="cmd">${c[0]}</span>`)});
+ a.insertAdjacentHTML('beforeend',`<div class="prompt"><div class="ph"><span>Prompt del nivel ${i}</span><button class="cp" data-t="${esc(P[i-1])}">Copiar</button></div><p>${esc(P[i-1])}</p></div>`+(CM[i]||[]).map(c=>`<div class="prompt cp2"><div class="ph"><span>Comando de apoyo</span><button class="cp" data-t="${esc(c[1])}">Copiar</button></div><p>${esc(c[1])}</p></div>`).join('')+`<button class="btn see" data-go="${i}">Ver el resultado en el tablero</button>`)});
 document.addEventListener('click',e=>{const b=e.target.closest('.cp');if(b){const t=b.dataset.t;const done=()=>{b.textContent='Copiado';setTimeout(()=>b.textContent='Copiar',1500)};try{navigator.clipboard.writeText(t).then(done,()=>{b.textContent='Selecciona y copia'})}catch(err){b.textContent='Selecciona y copia'}}
  const g=e.target.closest('.see');if(g){show(+g.dataset.go);$('.stick').scrollIntoView({behavior:'smooth',block:'start'})}});
 $('#stairs').innerHTML=L.map((l,i)=>`<a href="#nivel-${i+1}" style="height:${18+i*8.2}%"><b>${i+1}</b><span>${l[0]}</span></a>`).join('');
