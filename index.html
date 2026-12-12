@@ -62,6 +62,7 @@ border-radius:14px;border:1px solid var(--mln);background:var(--mb);color:var(--
 .card{background:var(--ms);border:1px solid var(--mln);border-radius:8px;padding:10px 12px}
 .card .l{color:var(--mt2);font-size:12.5px}.card .v{font-size:clamp(22px,3vw,34px);font-weight:600;line-height:1.15}.card .c{font-size:12.5px;color:var(--mt2)}
 .k12 .card .v{font-size:18px}
+.k3 .card .v{font-size:clamp(20px,2.1vw,28px)}
 .up{color:var(--mg)}.dn{color:var(--mr)}
 .rowc{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:10px;margin-top:10px}
 @media(max-width:560px){.rowc{grid-template-columns:minmax(0,1fr)}}
@@ -176,6 +177,12 @@ footer{padding:28px max(5vw,16px);font-size:13.5px;color:var(--mut);border-top:1
 @media(max-width:700px){.rules2{grid-template-columns:minmax(0,1fr)}}
 .rules2>div{border-left:3px solid var(--clay);background:var(--sf);border-radius:0 8px 8px 0;padding:12px 14px}
 .rules2 b{display:block}.rules2 code{font:500 13.5px "JetBrains Mono",Menlo,monospace;color:var(--clay)}.rules2 span{font-size:14.5px;color:var(--mut)}
+.tmk{margin:30px 0 4px;padding:12px 16px;border-radius:10px;background:var(--ink);color:var(--bg);font-size:15px}
+.tmk b{color:var(--clay2);margin-right:8px;font-family:"EB Garamond",serif;font-size:20px;font-weight:600}
+.arts>.tmk:first-child{margin-top:0}
+.t2b{margin-top:22px;padding-top:16px;border-top:1px solid var(--ln)}.t2b h4{margin:0 0 4px;font-size:17px}
+.t2b .feed{font-size:13.5px;color:var(--clay);font-weight:600}.t2b .out{font-size:14.5px;color:var(--mut);margin-top:8px}
+.prompt .us{font-weight:400;color:var(--mut);font-style:italic;margin-left:6px}
 .see{display:none;margin-top:10px}@media(max-width:980px){.see{display:inline-flex;align-items:center}}
 .defs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 @media(max-width:600px){.defs{grid-template-columns:minmax(0,1fr)}}
@@ -206,7 +213,7 @@ footer{padding:28px max(5vw,16px);font-size:13.5px;color:var(--mut);border-top:1
 </header>
 
 <nav class="scroll" aria-label="Secciones">
- <a href="#claude-data">Claude Data</a><a href="#herramientas">Herramientas</a><a href="#bueno">Qué lo hace bueno</a><a href="#fuente">La fuente</a><a href="#nivel-1">Nivel 1</a><a href="#nivel-2">2 · Decisión</a><a href="#nivel-3">3 · Jerarquía</a><a href="#nivel-4">4 · Datos</a><a href="#nivel-5">5 · Porqués</a><a href="#nivel-6">6 · Atención</a><a href="#nivel-7">7 · Interacción</a><a href="#nivel-8">8 · Narrativa y forecast</a><a href="#nivel-9">9 · Acción</a><a href="#nivel-10">10 · Estilo</a><a href="#nivel-11">11 · QA</a><a href="#skill">La skill</a><a href="#control">Control</a><a href="#glosario">Glosario</a>
+ <a href="#claude-data">Claude Data</a><a href="#herramientas">Herramientas</a><a href="#bueno">Qué lo hace bueno</a><a href="#fuente">La fuente</a><a href="#nivel-1">Nivel 1</a><a href="#nivel-2">2 · Decisión</a><a href="#analizar">Tiempo 2 · Analizar</a><a href="#nivel-3">3 · Jerarquía</a><a href="#nivel-4">4 · Datos</a><a href="#nivel-5">5 · Porqués</a><a href="#nivel-6">6 · Atención</a><a href="#nivel-7">7 · Interacción</a><a href="#nivel-8">8 · Narrativa y forecast</a><a href="#nivel-9">9 · Acción</a><a href="#nivel-10">10 · Estilo</a><a href="#nivel-11">11 · QA</a><a href="#skill">La skill</a><a href="#control">Control</a><a href="#glosario">Glosario</a>
 </nav>
 
 <section class="band alt" id="claude-data"><div class="in">
@@ -226,7 +233,7 @@ footer{padding:28px max(5vw,16px);font-size:13.5px;color:var(--mut);border-top:1
 <section class="band" id="herramientas"><div class="in">
  <div class="kick">Parte 2 · La caja de herramientas</div>
  <h2>Seis comandos acompañan la construcción, en tres actos</h2>
- <p class="mut">Son comandos del plugin de datos, no de Claude Data. Claude Data es donde vive el tablero; los comandos son las herramientas para llegar a él. En cada nivel verás cuál entra y con qué pedido.</p>
+ <p class="mut">Son comandos del plugin de datos, no de Claude Data. Claude Data es donde vive el tablero; los comandos son las herramientas para llegar a él. Se usan en cuatro tiempos: decidir, analizar, construir y validar.</p>
  <div class="tools" id="tools"></div>
 </div></section>
 
@@ -302,51 +309,63 @@ footer{padding:28px max(5vw,16px);font-size:13.5px;color:var(--mut);border-top:1
 
 <section class="band alt" id="escalera"><div class="in">
  <div class="kick">Parte 5 · El caso</div>
- <h2>Un tablero de ventas en once niveles</h2>
- <p class="mut">Lee cada nivel y el tablero simulado cambia contigo (en el celular, con el botón “Ver el resultado”). Cada prompt se envía como un turno nuevo en la misma conversación, sobre el resultado del nivel anterior.</p>
+ <h2>Un tablero de ventas en once niveles, con datos reales</h2>
+ <p class="mut">Cierre comercial de junio de 2018 contra mayo, con olist_mart. Todo va en una sola conversación y en cuatro tiempos: decidir, analizar, construir y validar. Lo que encuentran los comandos queda en contexto, y los prompts de los niveles lo usan. El tablero simulado cambia contigo; en el celular, usa el botón “Ver el resultado”.</p>
  <div class="scrolly">
   <div class="arts">
 
+<div class="tmk"><b>Tiempo 1</b> Decidir · niveles 1 y 2</div>
+
 <article class="lv" id="nivel-1" data-l="1">
- <div class="ln">Nivel 1</div><h3>Pedido simple</h3>
- <p>Claude entrega algo correcto y completo: doce métricas y seis gráficos (ventas, unidades, ticket, por canal, por región, por vendedor, top clientes…). No hay titular, ningún número destaca y nada dice qué hacer. Es un inventario, no un tablero, y usa una fracción de lo que Claude Data puede hacer.</p>
+ <div class="ln">Nivel 1</div><h3>Dos pedidos sin criterio</h3>
+ <p>Primero una pregunta puntual con <code>/analyze</code>, después el tablero. Las dos respuestas son correctas: un número suelto (R$ 1.020.382, −10,9% contra mayo) y un inventario de métricas sin titular. Ninguna decide nada, porque nadie dijo para qué son. Critícalas con las seis preguntas de la parte 3.</p>
 </article>
 
 <article class="lv" id="nivel-2" data-l="2">
- <div class="ln">Nivel 2</div><h3>Decisión y gran idea</h3>
- <p>Antes de dibujar se responden ocho preguntas. La decisión manda y ordena a las demás.</p>
- <table class="stack"><thead><tr><th>Pregunta</th><th>Ejemplo para ventas</th></tr></thead><tbody id="intake"></tbody></table>
+ <div class="ln">Nivel 2</div><h3>Decisión</h3>
+ <p>Antes de analizar o dibujar se responden ocho preguntas. La decisión manda y ordena a las demás. La gran idea se escribe después de analizar.</p>
+ <table class="stack"><thead><tr><th>Pregunta</th><th>En el caso Olist</th></tr></thead><tbody id="intake"></tbody></table>
  <p class="note" style="margin-top:14px">La prueba de los tres minutos: si tuvieras tres minutos para presentar el tablero, ¿qué dirías? Si no cabe en una frase o no sobrevive a un “¿y entonces?”, aún no es una gran idea.</p>
 </article>
 
+<div class="tmk"><b>Tiempo 2</b> Analizar · cuatro comandos, sin tocar el tablero</div>
+
+<article class="lv t2" id="analizar" data-l="2">
+ <div class="ln">Tiempo 2</div><h3>Analizar antes de construir</h3>
+ <p>Cuatro comandos seguidos producen la evidencia que usará el tablero: las reglas del conector, las cifras del cierre, el pronóstico y la cadena de porqués. Aquí aparece el hallazgo que cambia todo: agosto de 2018 está cortado desde el día 18.</p>
+ <div id="t2"></div>
+</article>
+
+<div class="tmk"><b>Tiempo 3</b> Construir · niveles 3 a 10, en Claude Data</div>
+
 <article class="lv" id="nivel-3" data-l="3">
  <div class="ln">Nivel 3</div><h3>Jerarquía y contexto: un titular, tres KPIs, cinco módulos</h3>
- <p>El primer KPI sostiene el titular y los otros dos lo apoyan. Cada número lleva su comparación y su ventana. Rige un principio: <b>un número, un lugar</b>. El titular lleva la dirección y la magnitud (−8,2%); la tarjeta lleva el valor y su referencia, sin repetir el delta.</p>
+ <p>El primer KPI sostiene el titular y los otros dos lo apoyan. Cada número lleva su comparación contra mayo. Rige un principio: <b>un número, un lugar</b>. El titular lleva la dirección y la magnitud (−10,9%); la tarjeta lleva el valor y su referencia, sin repetir el delta.</p>
  <div class="pyr">
   <div class="p1"><span><b>1 titular</b><br>la conclusión</span></div>
-  <div class="p3"><span><b>3 KPIs</b><br>ingreso · margen · cumplimiento</span></div>
-  <div class="p5"><span><b>5 módulos como máximo</b><br>canal · porqués · evolución · proyección · cierre</span></div>
+  <div class="p3"><span><b>3 KPIs</b><br>ingreso · pedidos · ticket promedio</span></div>
+  <div class="p5"><span><b>5 módulos como máximo</b><br>región · porqués · evolución · proyección · cierre</span></div>
  </div>
 </article>
 
 <article class="lv" id="nivel-4" data-l="4">
  <div class="ln">Nivel 4</div><h3>Datos y definiciones</h3>
- <p>“Ventas” no es un solo número. Antes de calcular se fijan la definición, el grano y la ventana, leyendo primero lo que el conector ya define.</p>
+ <p>“Ventas” no es un solo número. Antes de confiar en una cifra se usan las reglas que trae el conector y se revisa qué meses están completos. Ambas cosas las encontró <code>/explore-data</code>.</p>
  <div class="defs" id="defs"></div>
- <p class="note" style="margin-top:14px"><b>Solo datos.</b> Las hipótesis salen de los datos consultados. Lo que requiere información externa (la competencia, el mercado) queda como pregunta abierta, con el dato que la respondería.</p>
+ <p class="note" style="margin-top:14px"><b>Solo datos.</b> Las hipótesis salen de los datos consultados. Lo que requiere información externa queda como pregunta abierta, con el dato que la respondería.</p>
 </article>
 
 <article class="lv" id="nivel-5" data-l="5">
  <div class="ln">Nivel 5</div><h3>Cadena de porqués: el “dónde” va antes del “por qué”</h3>
- <p>La variación se descompone por canal y las partes deben sumar el total. Después se pregunta “¿por qué?” sobre cada respuesta, descartando hipótesis con los mismos datos.</p>
- <div class="fig" id="wf" role="img" aria-label="Puente de septiembre a octubre por canal"></div>
- <p class="sm mut">Puente de ingreso por canal, S/ miles, eje desde cero. Datos de ejemplo.</p>
+ <p>La variación se descompone por región y las partes deben sumar el total. Después se pregunta “¿por qué?” sobre cada respuesta, descartando hipótesis con los mismos datos.</p>
+ <div class="fig" id="wf" role="img" aria-label="Puente del ingreso de mayo a junio por región"></div>
+ <p class="sm mut">Puente del ingreso por región, R$, eje desde cero. Datos reales de olist_mart.</p>
  <ol class="chain">
-  <li><b>¿Qué pasó?</b><span class="x">El ingreso cae de 5.244 a 4.814 (−8,2%).</span></li>
-  <li><b>¿Dónde?</b><span class="x">Digital explica −460; los otros tres canales compensan +30.</span></li>
-  <li><b>¿Por qué ahí?</b><span class="x">Bajan los pedidos digitales; el ticket se mantiene.</span><br><span class="no">precio</span><span class="no">mezcla de productos</span></li>
-  <li><b>¿Y por qué eso?</b><span class="x">La conversión del sitio cae con el tráfico estable.</span><br><span class="no">menos visitas</span></li>
-  <li class="q"><b>Se acaban los datos</b><span class="x">¿Cambió algo fuera? Queda como pregunta abierta, con el dato que la respondería: la inversión por campaña.</span></li>
+  <li><b>¿Qué pasó?</b><span class="x">El ingreso cae de R$ 1.145.686 a 1.020.382 (−10,9%). Los pedidos caen 10,1%; el ticket, solo 1,0%.</span><br><span class="no">ticket</span></li>
+  <li><b>¿Dónde?</b><span class="x">São Paulo explica −94.270 de −125.304 y pierde 423 pedidos. El Nordeste es la única región que sube.</span></li>
+  <li><b>¿Por qué ahí?</b><span class="x">En São Paulo, relojes y regalos (relogios_presentes) cae casi a la mitad: −24.902.</span></li>
+  <li><b>¿Y por qué eso?</b><span class="x">Pocos vendedores: los cinco que más caen suman −71.007; el principal de relojes pasa de 33.485 a 10.366.</span></li>
+  <li class="q"><b>Se acaban los datos</b><span class="x">¿Hubo en mayo algo externo que infló la venta, o cambió algo con esos vendedores? Queda como pregunta abierta.</span></li>
  </ol>
 </article>
 
@@ -363,6 +382,7 @@ footer{padding:28px max(5vw,16px);font-size:13.5px;color:var(--mut);border-top:1
 <article class="lv" id="nivel-7" data-l="7">
  <div class="ln">Nivel 7</div><h3>Interacción: solo la que cambia una decisión</h3>
  <div class="rules" id="rules"></div>
+ <p class="note" style="margin-top:14px">Prueba en vivo con región = São Paulo: el ingreso pasa a R$ 394.372 contra 488.642 de mayo (−19,3%) y los pedidos a 2.759 contra 3.182 (−13,3%). El titular cambia con el filtro.</p>
  <h3 style="margin-top:28px;font-size:22px">/build-dashboard entrega una foto; Claude Data, un tablero vivo</h3>
  <table class="stack"><thead><tr><th></th><th>/build-dashboard</th><th>Claude Data</th></tr></thead><tbody>
  <tr><td><b>Datos</b></td><td>Incrustados al construir</td><td>Consultas en vivo al abrir</td></tr>
@@ -376,7 +396,7 @@ footer{padding:28px max(5vw,16px);font-size:13.5px;color:var(--mut);border-top:1
 
 <article class="lv" id="nivel-8" data-l="8">
  <div class="ln">Nivel 8</div><h3>Narrativa y forecast: el reporte pasa a ser estratégico</h3>
- <p>Si la audiencia es la dirección y la cadencia trimestral, el tablero mira atrás y adelante, y cuenta una historia en tres actos.</p>
+ <p>Si el tablero también va a la dirección cada trimestre, mira atrás y adelante, y cuenta una historia en tres actos.</p>
  <div class="fig" id="arc" style="min-height:290px" role="img" aria-label="Arco narrativo: inicio, desarrollo y cierre"></div>
  <p><b>Lógica vertical:</b> leídos en orden, los títulos de los módulos cuentan la historia. <b>Lógica horizontal:</b> cada módulo sostiene la gran idea; el que no, se quita. Antes de construir se escribe el storyboard en texto.</p>
  <div class="types" id="types"></div>
@@ -384,9 +404,9 @@ footer{padding:28px max(5vw,16px);font-size:13.5px;color:var(--mut);border-top:1
   <button class="btn" id="fP" aria-pressed="true">Proyección</button>
   <button class="btn" id="fT" aria-pressed="false">Prueba de anomalía</button>
  </div>
- <div class="fig" id="fc" role="img" aria-label="Serie real y proyección con rango"></div>
+ <div class="fig" id="fc" role="img" aria-label="Ingreso mensual real y proyección con rango"></div>
  <p class="sm mut" id="fcn"></p>
- <p class="sm"><b>Cinco reglas:</b> lo real y lo proyectado se ven distintos; siempre un rango; se declaran método, horizonte y ventana; el cierre depende del rango; una caída dentro del intervalo no es anomalía. <b>Tres vías:</b> en la consulta (<code>AI.FORECAST</code>), como cálculo declarado o en un archivo con su código.</p>
+ <p class="sm"><b>Cinco reglas:</b> lo real y lo proyectado se ven distintos; siempre un rango; se declaran método, horizonte y ventana; el cierre depende del rango; una caída dentro del intervalo no es anomalía.</p>
 </article>
 
 <article class="lv" id="nivel-9" data-l="9">
@@ -395,11 +415,11 @@ footer{padding:28px max(5vw,16px);font-size:13.5px;color:var(--mut);border-top:1
  <div class="mx">
   <span></span><span class="h">Urgente</span><span class="h">No urgente</span>
   <span class="v">Importante</span>
-  <div class="c c1"><h4>Hacer ya</h4><p>Revisar la inversión en digital. Dueño: gerente comercial.</p></div>
-  <div class="c c2"><h4>Programar</h4><p>Evaluar el mix de canales en el próximo trimestre.</p></div>
+  <div class="c c1"><h4>Hacer ya</h4><p>Revisar con los cinco vendedores que más cayeron (−71.007). Métrica: su ingreso semanal. Umbral: su nivel de mayo. Dueño: gerente comercial.</p></div>
+  <div class="c c2"><h4>Programar</h4><p>Reducir la dependencia de pocos vendedores de relojes en São Paulo.</p></div>
   <span class="v">No importante</span>
-  <div class="c"><h4>Delegar</h4><p>Actualizar la meta por canal, con planeamiento.</p></div>
-  <div class="c"><h4>Descartar</h4><p>Ajustar el ticket: no explica la caída.</p></div>
+  <div class="c"><h4>Delegar</h4><p>Seguir al Nordeste, la única región que crece, con planeamiento.</p></div>
+  <div class="c"><h4>Descartar</h4><p>Acciones sobre el ticket: no explica la caída.</p></div>
  </div>
 </article>
 
@@ -409,9 +429,11 @@ footer{padding:28px max(5vw,16px);font-size:13.5px;color:var(--mut);border-top:1
  <div class="prof" id="prof"></div>
 </article>
 
+<div class="tmk"><b>Tiempo 4</b> Validar · nivel 11</div>
+
 <article class="lv" id="nivel-11" data-l="11">
  <div class="ln">Nivel 11</div><h3>QA y seguimiento: entregar no es terminar</h3>
- <p>Antes de entregar se pasa la <a href="#control">lista de control</a>. A las dos a cuatro semanas se valida si se usa; si nadie lo abre, el siguiente paso es recortarlo, no ampliarlo. Las preguntas abiertas abren el siguiente brief.</p>
+ <p>Antes de entregar se pasa la <a href="#control">lista de control</a> y <code>/validate</code> busca bloqueantes: errores que llevan a una decisión equivocada. A las dos a cuatro semanas se valida si se usa; si nadie lo abre, el siguiente paso es recortarlo, no ampliarlo. Las preguntas abiertas abren el siguiente brief.</p>
  <div class="fig" id="cyc" style="min-height:360px" role="img" aria-label="Ciclo: recolectar, analizar, visualizar, actuar, monitorear"></div>
 </article>
 
@@ -424,7 +446,7 @@ footer{padding:28px max(5vw,16px);font-size:13.5px;color:var(--mut);border-top:1
     <span class="lvl" id="ln">1</span>
    </div>
    <div class="mock" id="mock"></div>
-   <p class="sm mut" style="margin:6px 0 0"><span id="lk"></span> Cifras de ejemplo, S/ miles.</p>
+   <p class="sm mut" style="margin:6px 0 0"><span id="lk"></span> Cifras reales de olist_mart, en R$.</p>
   </div>
  </div>
 </div></section>
@@ -434,7 +456,7 @@ footer{padding:28px max(5vw,16px);font-size:13.5px;color:var(--mut);border-top:1
  <h2>Once prompts condensados en una skill: basta con pedir el tablero</h2>
  <p>La skill <code>dashboard-creator-html</code> no agrega ideas: guarda las de los once niveles y las agrupa en nueve fases. Con ella activa, el pedido del nivel 1 recorre la escalera completa, y lo primero que hace Claude es preguntar qué decisión va a apoyar el tablero.</p>
  <div class="phases" id="ph"></div>
- <div class="prompt" style="margin-top:28px"><div class="ph"><span>Prompt con la skill activa</span><button class="cp" data-t="Hazme un tablero de ventas con los datos de BigQuery. Lo usa el gerente comercial en el cierre mensual para decidir dónde reasignar presupuesto.">Copiar</button></div><p>Hazme un tablero de ventas con los datos de BigQuery. Lo usa el gerente comercial en el cierre mensual para decidir dónde reasignar presupuesto.</p></div>
+ <div class="prompt" style="margin-top:28px"><div class="ph"><span>Prompt con la skill activa</span><button class="cp" data-t="Hazme un tablero de ventas con olist_mart en BigQuery. Lo usa el gerente comercial al cierre de cada mes para decidir en qué regiones, categorías y vendedores pone el esfuerzo comercial.">Copiar</button></div><p>Hazme un tablero de ventas con olist_mart en BigQuery. Lo usa el gerente comercial al cierre de cada mes para decidir en qué regiones, categorías y vendedores pone el esfuerzo comercial.</p></div>
  <p class="thesis" style="margin-top:36px">La escalera mostró que cada concepto activa una capacidad. La skill solo asegura que ningún nivel se salte.</p>
 </div></section>
 
@@ -477,20 +499,20 @@ const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim
 
 /* ---------- escalera ---------- */
 const L=[
-['Pedido simple','Ninguno todavía: “armáme un tablero de ventas”.','Doce métricas con el mismo peso y muchos colores. Correcto y completo, pero nada dice qué mirar.','Datasets y una página básica.'],
-['Decisión y gran idea','Antes de dibujar: decisión, audiencia, cadencia, comparación, KPIs, acción, gran idea y técnica.','El título deja de ser una etiqueta y pasa a ser una conclusión.','Elegir los datasets que responden la pregunta; certificadas primero.'],
-['Jerarquía y contexto','Un titular, tres KPIs, cinco módulos. Cada número con comparación y ventana.','Las doce tarjetas se reducen a tres, cada una con su referencia.','Cálculos declarados y marcas de origen en cada KPI.'],
-['Datos y definiciones','Definición, grano y ventana antes de calcular. Solo datos; lo externo queda como pregunta abierta.','Aparece el pie con definiciones, fuente y frescura.','Definiciones del conector y panel de fuentes.'],
-['Cadena de porqués','Se segmenta primero y se pregunta “¿por qué?” sobre cada respuesta, descartando hipótesis.','Un módulo explica la caída paso a paso y termina en una pregunta abierta.','Consultas por segmento, cada nivel con su marca.'],
-['Gráficos y atención','Gráfico por pregunta, sin desorden. Un solo acento para lo que importa.','El gráfico por canal pierde el arcoíris: solo digital destaca.','Gráficos con tooltips, marcados a su dataset.'],
-['Interacción','Máximo tres filtros con valor por defecto; detalle bajo demanda; estados explicados.','Aparecen filtros fijos con estado visible y restablecer.','Filtros como parámetros de la consulta; vista adaptable.'],
-['Narrativa y forecast','Tres actos, lógica vertical y horizontal. Mirada hacia adelante con rango.','Se suma la proyección del trimestre con su rango.','Pronóstico en la consulta o como cálculo declarado; historia con scroll.'],
-['Acción y monitoreo','Matriz urgente × importante. Cada acción con métrica, umbral, dueño y fecha.','El cierre deja de resumir y propone la acción.','El cierre vive en la página, con su evidencia marcada.'],
+['Dos pedidos sin criterio','Ninguno todavía: una pregunta puntual con /analyze y “ármame un tablero”.','/analyze da un número suelto y el tablero, un inventario de métricas sin titular.','Datasets y una página básica.'],
+['Decisión','Antes de analizar o dibujar: decisión, audiencia, comparación y KPIs.','El tablero todavía no cambia: queda escrita la decisión que debe apoyar.','Elegir los datasets que responden la pregunta.'],
+['Jerarquía y contexto','Un titular, tres KPIs, cinco módulos. Cada número con su comparación.','Las doce tarjetas pasan a tres: ingreso, pedidos y ticket, contra mayo.','Cálculos declarados y marcas de origen en cada KPI.'],
+['Datos y definiciones','Las reglas del conector y los meses completos, antes de confiar en un número.','Aparece el pie con definiciones, fuente y el aviso de agosto incompleto.','Definiciones del conector y panel de fuentes.'],
+['Cadena de porqués','Primero dónde, luego por qué; con lo descartado y la pregunta abierta.','Un módulo explica la caída: São Paulo, relojes y cinco vendedores.','Consultas por segmento, cada nivel con su marca.'],
+['Gráficos y atención','Gráfico por pregunta, sin desorden. Un solo acento para lo que importa.','El gráfico por región pierde el arcoíris: solo São Paulo destaca.','Gráficos con tooltips, marcados a su dataset.'],
+['Interacción','Tres filtros con valor por defecto; detalle bajo demanda; estados explicados.','Aparecen filtros de región, categoría y vendedor.','Filtros como parámetros de la consulta; vista adaptable.'],
+['Narrativa y forecast','Tres actos y mirada adelante con rango; prueba de anomalía.','Se suma la proyección de julio con su rango.','AI.FORECAST en la consulta; historia con scroll.'],
+['Acción y monitoreo','Matriz urgente × importante. Cada acción con métrica, umbral, dueño y fecha.','El cierre deja de resumir y propone la acción con dueño.','El cierre vive en la página, con su evidencia marcada.'],
 ['Estilo','Con el contenido congelado, un perfil visual completo y coherente.','El tablero adopta el estilo de la casa: tema oscuro, un acento azul.','Looks claro y oscuro; vista de impresión.'],
-['QA y seguimiento','Lista de control antes de entregar; validar el uso después.','Se marcan los controles pasados y la fecha de revisión.','Verificación, acceso por lector y entrega con supuestos.']];
+['QA y seguimiento','Lista de control y /validate antes de entregar; validar el uso después.','Se marcan los controles pasados y la revisión de uso.','Verificación, acceso por lector y entrega con supuestos.']];
 
-const CH=[['Digital',-460],['Tiendas',-50],['Telemarketing',20],['Alianzas',60]];
-const RB=['#e8710a','#9334e6','#1e8e3e','#d93025'];
+const CH=[['São Paulo',-94270],['Sudeste sin SP',-21311],['Norte y C.-Oeste',-15679],['Sur',-13961],['Nordeste',19917]];
+const RB=['#e8710a','#9334e6','#1e8e3e','#d93025','#1a73e8'];
 const th=n=>String(Math.abs(n)).replace(/\B(?=(\d{3})+(?!\d))/g,'.');
 const fmt=n=>(n>0?'+':n<0?'−':'')+th(n);
 
@@ -498,76 +520,72 @@ function bars(lv){
  const mx=Math.max(...CH.map(c=>Math.abs(c[1])));
  return '<div class="bars">'+CH.map((c,i)=>{
   const w=Math.abs(c[1])/mx*50, left=c[1]<0?50-w:50;
-  const col=lv<6?RB[i]:(i===0?'var(--ma)':'var(--mgr)');
+  const col=lv<6?RB[i%5]:(i===0?'var(--ma)':'var(--mgr)');
   return `<div class="b"><span>${c[0]}</span><span class="tr"><i style="left:${left}%;width:${w}%;background:${col}"></i></span><span class="vv">${fmt(c[1])}</span></div>`}).join('')+'</div>';
 }
 function spark(){
- return `<svg viewBox="0 0 200 60" width="100%" height="64" aria-hidden="true"><path d="M5 40 L40 36 L75 38 L110 30 L130 32" fill="none" stroke="var(--mgr)" stroke-width="2"/><path d="M130 32 L195 10 L195 44 Z" fill="var(--ma)" fill-opacity=".18"/><path d="M130 32 L195 26" stroke="var(--ma)" stroke-width="2" stroke-dasharray="4 3" fill="none"/><line x1="130" x2="130" y1="4" y2="56" stroke="var(--mgr)" stroke-dasharray="2 3"/></svg><div style="font-size:11.5px;color:var(--mt2)">Proyección T1: 4.700 a 5.300 (rango)</div>`;
+ return `<svg viewBox="0 0 200 60" width="100%" height="64" aria-hidden="true"><path d="M5 44 L40 36 L75 30 L110 26 L130 31" fill="none" stroke="var(--mgr)" stroke-width="2"/><path d="M130 31 L195 8 L195 46 Z" fill="var(--ma)" fill-opacity=".18"/><path d="M130 31 L195 24" stroke="var(--ma)" stroke-width="2" stroke-dasharray="4 3" fill="none"/><line x1="130" x2="130" y1="4" y2="56" stroke="var(--mgr)" stroke-dasharray="2 3"/></svg><div style="font-size:11.5px;color:var(--mt2)">Julio proyectado: R$ 883.045 a 1.360.067 (rango al 90%)</div>`;
 }
 function mock(lv){
  let h='';
- const hd=lv>=10?'<div class="hd">Comercial · Ventas · Mensual</div>':'';
- h+=hd;
- if(lv===1){
-  h+='<div class="tt">Dashboard de ventas</div><div class="cx">Octubre</div><div class="mg k12">';
-  const m=[['Ventas','4.814'],['Unidades','61.2k'],['Ticket','78,6'],['Clientes','12.4k'],['Margen','31,0%'],['Descuentos','6,1%'],['Devol.','2,3%'],['Meta','91,3%'],['Pedidos','15.7k'],['Regiones','8'],['Vendedores','42'],['Productos','310']];
-  h+=m.map((x,i)=>`<div class="card"><div class="l">${x[0]}</div><div class="v" style="color:${RB[i%4]}">${x[1]}</div></div>`).join('')+'</div>';
-  h+='<div class="rowc"><div class="card"><div class="l">Por canal</div>'+bars(1)+'</div><div class="card"><div class="l">Mensual · por región · top clientes …</div><div style="height:70px;background:repeating-linear-gradient(90deg,#e8710a33 0 12px,#9334e633 12px 24px,#1e8e3e33 24px 36px)"></div></div></div>';
+ if(lv>=10)h+='<div class="hd">Olist · Comercial · Mensual</div>';
+ if(lv<=2){
+  h+='<div class="tt">Dashboard de ventas</div><div class="cx">Todos los meses</div><div class="mg k12">';
+  const m=[['Ingreso, R$','15,7 M'],['Pedidos','97.910'],['Ticket, R$','160,2'],['Clientes','95.774'],['Vendedores','3.095'],['Productos','32.951'],['Categorías','73'],['Estados','27'],['Entregados','96.204'],['Pagos','103.520'],['Líneas','112.279'],['Sin reseña','762']];
+  h+=m.map((x,i)=>`<div class="card"><div class="l">${x[0]}</div><div class="v" style="color:${lv===1?RB[i%5]:'inherit'}">${x[1]}</div></div>`).join('')+'</div>';
+  if(lv===2) h+='<div class="card fade" style="margin-top:10px">Decisión: <b>en qué regiones, categorías y vendedores poner el esfuerzo comercial</b><span class="tag">junio contra mayo de 2018</span><span class="tag">ingreso · pedidos · ticket</span><div class="c" style="margin-top:6px">Antes de rehacer el tablero: analizar (tiempo 2)</div></div>';
+  else h+='<div class="rowc"><div class="card"><div class="l">Por región</div>'+bars(1)+'</div><div class="card"><div class="l">Mensual · por categoría · top vendedores …</div><div style="height:70px;background:repeating-linear-gradient(90deg,#e8710a33 0 12px,#9334e633 12px 24px,#1e8e3e33 24px 36px)"></div></div></div>';
   return h;
  }
- h+='<div class="tt fade">El ingreso cae 8,2% en octubre: el canal digital explica la caída</div>';
- h+='<div class="cx">'+(lv>=8?'Una sola causa; corregirla a tiempo protege la meta del trimestre':'Octubre contra septiembre')+'</div>';
- if(lv>=7)h+='<div><span class="chip">Periodo <b>Octubre</b></span><span class="chip">Región <b>Todas</b></span><span class="chip">Canal <b>Todos</b></span><span class="chip">Restablecer</span></div>';
- if(lv===2){
-  h+='<div class="mg k12">'+['Ventas','Unidades','Ticket','Clientes','Margen','Descuentos','Devol.','Meta'].map(x=>`<div class="card"><div class="l">${x}</div><div class="v">…</div></div>`).join('')+'</div>';
-  h+='<div class="card" style="margin-top:10px">Gran idea: <b>una sola causa explica la caída; corregirla a tiempo protege la meta</b><span class="tag">decisión: dónde reasignar presupuesto</span></div>';
-  return h;
- }
+ h+='<div class="tt fade">El ingreso de junio cae 10,9%: São Paulo explica tres cuartos de la caída</div>';
+ h+='<div class="cx">'+(lv>=8?'La caída no es general: São Paulo y pocos vendedores de relojes explican la mayor parte':'Junio contra mayo de 2018')+'</div>';
+ if(lv>=7)h+='<div><span class="chip">Periodo <b>Junio 2018</b></span><span class="chip">Región <b>Todas</b></span><span class="chip">Categoría <b>Todas</b></span><span class="chip">Vendedor <b>Todos</b></span><span class="chip">Restablecer</span></div>';
  const src=lv>=3?'<span class="tag">origen ✓</span>':'';
  h+='<div class="mg k3">'+
-  `<div class="card fade"><div class="l">Ingreso, S/ miles ${src}</div><div class="v">4.814</div><div class="c">Septiembre 5.244 · meta 5.270</div></div>`+
-  `<div class="card"><div class="l">Margen bruto</div><div class="v">31,0%</div><div class="c"><span class="dn">−1,4 pp</span> vs septiembre</div></div>`+
-  `<div class="card"><div class="l">Cumplimiento de meta</div><div class="v">91,3%</div><div class="c">Umbral 95,0%</div></div></div>`;
+  `<div class="card fade"><div class="l">Ingreso, R$ ${src}</div><div class="v">1.020.382</div><div class="c">Mayo 1.145.686</div></div>`+
+  `<div class="card"><div class="l">Pedidos</div><div class="v">6.145</div><div class="c">Mayo 6.833</div></div>`+
+  `<div class="card"><div class="l">Ticket promedio, R$</div><div class="v">166,1</div><div class="c">Mayo 167,7</div></div></div>`;
  h+='<div class="rowc">';
- h+='<div class="card'+(lv===6?' fade':'')+'"><div class="l">'+(lv>=6?'Digital explica −460 de −430':'Variación por canal, S/ miles')+'</div>'+bars(lv)+'</div>';
+ h+='<div class="card'+(lv===6?' fade':'')+'"><div class="l">'+(lv>=6?'São Paulo explica −94.270 de −125.304':'Variación por región, R$')+'</div>'+bars(lv)+'</div>';
  if(lv>=5){
-  h+='<div class="card'+(lv===5?' fade':'')+'"><div class="l">Por qué cae digital</div><ul class="why"><li>Caen los pedidos, no el ticket</li><li class="k">Cae la conversión; el tráfico se mantiene</li><li class="q">¿Algo externo? Pregunta abierta</li></ul>'+(lv>=8?'<div class="l" style="margin-top:8px">Proyección del trimestre</div>'+spark():'')+'</div>';
- } else h+='<div class="card"><div class="l">Evolución mensual</div><svg viewBox="0 0 200 60" width="100%" height="64" aria-hidden="true"><path d="M5 40 L40 36 L75 38 L110 30 L150 28 L195 44" fill="none" stroke="var(--mgr)" stroke-width="2"/></svg></div>';
+  h+='<div class="card'+(lv===5?' fade':'')+'"><div class="l">Por qué cae São Paulo</div><ul class="why"><li>Caen los pedidos (−423), no el ticket</li><li class="k">Relojes y regalos: −24.902</li><li>Cinco vendedores: −71.007</li><li class="q">¿Algo externo en mayo? Pregunta abierta</li></ul>'+(lv>=8?'<div class="l" style="margin-top:8px">Proyección</div>'+spark():'')+'</div>';
+ } else h+='<div class="card"><div class="l">Ingreso mensual, R$</div><svg viewBox="0 0 200 60" width="100%" height="64" aria-hidden="true"><path d="M5 50 L40 40 L75 30 L110 22 L150 20 L195 30" fill="none" stroke="var(--mgr)" stroke-width="2"/></svg></div>';
  h+='</div>';
- if(lv>=9)h+='<div class="close fade"><b>Hacer ya:</b> revisar la inversión en digital · métrica: ingreso digital semanal · umbral: vuelve a la banda de septiembre · dueño: gerente comercial · revisión: próximo cierre</div>';
- if(lv>=4)h+='<div class="ft fade">Ingreso neto sin IGV, por fecha de facturación · fuente: ventas certificada · actualizado hoy 07:00 · octubre cerrado, sin pendientes</div>';
- if(lv>=11)h+='<div class="qa fade"><span>✓ canales suman −430</span><span>✓ % reproducibles</span><span>✓ barras desde cero</span><span>✓ revisión de uso en 3 semanas</span></div>';
+ if(lv>=9)h+='<div class="close fade"><b>Hacer ya:</b> revisar con los cinco vendedores que más cayeron · métrica: su ingreso semanal · umbral: su nivel de mayo · dueño: gerente comercial · revisión: cierre de julio</div>';
+ if(lv>=4)h+='<div class="ft fade">Ingreso = order_value de pedidos válidos (is_valid_order) · mes = order_month · fuente: olist_mart (BigQuery) · 610 productos sin categoría · agosto de 2018 incompleto desde el día 18: no se compara</div>';
+ if(lv>=11)h+='<div class="qa fade"><span>✓ regiones suman −125.304</span><span>✓ % reproducibles</span><span>✓ agosto excluido</span><span>✓ revisión de uso en 3 semanas</span></div>';
  return h;
 }
 const P=[
-'Ármame un tablero de ventas con los datos de BigQuery.',
-'Antes de construir, esta es la decisión que va a apoyar: el gerente comercial decide cada mes, en la reunión de cierre, dónde reasignar el presupuesto comercial. Compara contra el mes anterior y contra la meta. Los KPIs son ingreso, margen y cumplimiento de meta. La gran idea: una sola causa explica la caída de octubre y corregirla a tiempo protege la meta. Es una pregunta de “por qué”, así que no te quedes en descriptivos. Rehaz el titular como una conclusión.',
-'Reduce el tablero a un titular que sea la conclusión, tres KPIs (ingreso, margen y cumplimiento de meta) y como máximo cinco módulos. Cada número con su comparación y su ventana. Declara los cálculos de variación y meta con su fórmula y marca el origen de cada KPI. Un número, un lugar: el delta va en el titular y no se repite en la tarjeta.',
-'Antes de calcular, lee las definiciones del conector y usa la consulta certificada de ventas si existe. Ingreso = venta neta sin IGV, por fecha de facturación; si el conector la define distinto, avísame antes de construir. Revisa si octubre está completo: cuenta los pendientes y simula una cota baja y una alta. Usa solo los datos; lo que dependa de información externa, déjalo como pregunta abierta. Pon definiciones, fuente y frescura en el pie.',
-'Explica la caída con una cadena de porqués. Primero el dónde (canal, región, categoría) y luego el porqué, hasta cinco niveles o hasta donde den los datos. En cada nivel prueba al menos una hipótesis alternativa y anota lo descartado. Comprueba que los canales sumen la variación total. Cada nivel con número, comparación y confianza.',
-'Revisa los gráficos: uno por pregunta, barras desde cero, sin 3D ni pie. Un solo acento para el canal que explica la caída y el resto en grises. Etiqueta directa en lugar de leyenda; quita gridlines y bordes que no aporten. El título de cada gráfico es su conclusión.',
-'Agrega como máximo tres filtros fijos (periodo, región y canal), cada uno con valor por defecto, estado visible y un botón de restablecer. Al filtrar, recalcula KPIs, gráficos y titular. El detalle por canal aparece solo cuando se pide. Explica con texto los estados de carga, error y vacío.',
-'Este tablero va a la dirección cada trimestre: conviértelo en estratégico. Primero escribe el storyboard en texto (títulos de módulos y el número que sostiene cada uno) y verifica la lógica vertical y horizontal. Agrega una proyección a seis meses con AI.FORECAST en la consulta: rango, línea punteada, y método, horizonte y ventana en el pie. Antes de llamar anomalía a la caída, compárala con el intervalo esperado.',
-'Cierra con acciones, no con un resumen. Ordénalas con la matriz urgente × importante. Cada acción con métrica, umbral, dueño y fecha de revisión. Lo que no explica la caída, decláralo fuera.',
-'Con el contenido congelado, aplica mi guía de estilo: tema oscuro, un solo acento #4C8DFF, verde y rojo solo para dirección, miles con punto y decimales con coma, moneda en el título del módulo y cabecera marca · área · cadencia.',
-'Antes de entregar, pasa la lista de control: porcentajes reproducibles, partes que suman el total, atribuciones sostenidas y ejes sin truncar. En la entrega, resume en una línea qué es y si vamos bien, lista tres supuestos y pregúntame quién lo va a usar y qué decisión apoya.'];
+'Ármame un tablero de ventas con los datos de olist_mart en BigQuery.',
+'Antes de seguir, esta es la decisión que va a apoyar el tablero: al cierre de cada mes, el gerente comercial decide en qué regiones, categorías y vendedores pone el esfuerzo comercial del mes siguiente. El cierre que vamos a analizar es junio de 2018 contra mayo. Los KPIs son ingreso, pedidos y ticket promedio. Es una pregunta de “por qué”, así que no te quedes en descriptivos. Todavía no rehagas el tablero: primero vamos a analizar los datos.',
+'Con la consulta de /write-query y la conclusión de /analyze, rehaz el tablero en Claude Data. La gran idea es que la caída no es general: São Paulo y unos pocos vendedores de relojes explican la mayor parte. Arma un titular que sea esa conclusión, tres KPIs (ingreso, pedidos y ticket promedio) y como máximo cinco módulos. Cada número debe llevar su comparación contra mayo. Declara la variación y el ticket como cálculos con su fórmula, y marca el origen de cada KPI. Un número, un lugar: el delta va en el titular y no se repite en la tarjeta.',
+'Usa las reglas y la revisión de completitud que encontró /explore-data. Pon en el pie del tablero las definiciones: ingreso = order_value de pedidos válidos (is_valid_order), mes = order_month y pedidos contados por order_id. Agrega la fuente y la frescura. Declara los 610 productos sin categoría. Deja anotado que agosto de 2018 está incompleto desde el día 18 y que no se usa para comparar.',
+'Agrega un módulo con la cadena de porqués que encontró /analyze: qué pasó, dónde, por qué ahí y por qué eso. Muestra lo descartado (el ticket) y termina con la pregunta abierta. Cada nivel con su número, su comparación y su confianza. Comprueba que las cinco regiones sumen la variación total.',
+'Revisa los gráficos: la variación por región como barras ordenadas desde cero, con São Paulo como único acento y el resto en gris. Etiqueta directa en lugar de leyenda, sin gridlines ni bordes que no aporten. El título de cada gráfico es su conclusión.',
+'Agrega tres filtros fijos: región, categoría y vendedor, con “Todas” por defecto, estado visible y un botón de restablecer. Al filtrar, recalcula KPIs, gráficos y titular. El detalle por vendedor aparece solo cuando se pide. Explica con texto los estados de carga, error y vacío.',
+'Este tablero también va a la dirección cada trimestre: hazlo estratégico. Primero escribe el storyboard en texto (títulos de módulos y el número que sostiene cada uno) y verifica la lógica vertical y horizontal. Agrega la proyección de /write-query como línea punteada con su rango, y pon método, horizonte y ventana en el pie. Muestra la prueba de anomalía: junio cayó, pero dentro del rango esperado, así que no lo llames anomalía. No uses agosto para comparar: está incompleto.',
+'Cierra con acciones, no con un resumen. Ordénalas en la matriz urgente × importante. Cada acción con métrica, umbral, dueño y fecha de revisión. Lo que no explica la caída, como el ticket, decláralo fuera.',
+'Con el contenido congelado, aplica mi guía de estilo: tema oscuro, un solo acento #4C8DFF, verde y rojo solo para dirección, miles con punto y decimales con coma, % con un decimal, moneda (R$) en el título del módulo y cabecera Olist · Comercial · Mensual.',
+'Prepara la entrega: resume en una línea qué es el tablero y si vamos bien, lista tres supuestos y pregúntame quién lo va a usar y qué decisión apoya. Propón una revisión de uso en tres semanas.'];
 const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
-const CM={
-1:[['/analyze','/analyze ¿Cuánto vendimos en octubre y cómo se compara con septiembre?']],
-3:[['/write-query','/write-query Ingreso, margen bruto y cumplimiento de meta de octubre y septiembre en BigQuery, con la variación y su fórmula.']],
-4:[['/explore-data','/explore-data Tabla de ventas: grano, nulos, duplicados y qué tan completo está octubre (pedidos sin facturar y devoluciones pendientes).'],['/write-query','/write-query Ingreso neto sin IGV por fecha de facturación, usando la consulta certificada si existe.']],
-5:[['/analyze','/analyze ¿Qué explica la caída del ingreso de octubre? Descompón por canal, región y categoría, y descarta hipótesis con los datos.']],
-6:[['/create-viz','/create-viz Variación por canal de octubre contra septiembre: prueba barras ordenadas, barra divergente y puente, con un solo acento en el canal que explica la caída.']],
-7:[['/build-dashboard','/build-dashboard Versión rápida del tablero para compartir hoy: tres KPIs, variación por canal y filtros de periodo, región y canal.']],
-8:[['/write-query','/write-query Pronóstico de ingreso semanal a 26 semanas con AI.FORECAST en BigQuery, con intervalo de confianza al 90%, entrenado hasta antes de octubre.']],
-11:[['/validate','/validate Revisa el tablero antes de enviarlo a la dirección: metodología, que los canales sumen la variación, porcentajes reproducibles y que las conclusiones se sostengan.']]};
-$('#tools').innerHTML=[['Explorar',[['/explore-data','Perfila la tabla: grano, nulos, duplicados y periodos incompletos.','Nivel 4'],['/analyze','Responde preguntas puntuales y busca qué explica una variación.','Niveles 1 y 5']]],
-['Construir',[['/write-query','SQL optimizado para KPIs, segmentos y forecast.','Niveles 3, 4 y 8'],['/create-viz','Prueba formas de gráfico en Python antes de elegir.','Nivel 6'],['/build-dashboard','Tablero HTML autocontenido, rápido de compartir.','Nivel 7, como contraste']]],
-['Verificar',[['/validate','Revisa metodología, cifras y conclusiones antes de compartir.','Nivel 11']]]]
+const U={3:'/write-query (cierre) y /analyze',4:'/explore-data',5:'/analyze',6:'/write-query (cierre)',8:'/write-query (forecast)',9:'/analyze'};
+const PRE={1:[['Comando · /analyze','/analyze ¿Cuánto vendimos en junio de 2018 y cómo se compara con mayo?']],6:[['Comando opcional · /create-viz','/create-viz Variación del ingreso por región, junio contra mayo de 2018: compara barras ordenadas, barra divergente y puente, con un solo acento en São Paulo.']]};
+const POST={11:[['Comando · /validate','/validate Revisa el tablero antes de enviarlo al gerente comercial: que las cinco regiones sumen −125.304, que cada % se reproduzca con las cifras en pantalla, que agosto no se use para comparar, que las barras partan de cero y que la cadena de porqués no afirme causas externas.']]};
+const T2=[
+['1 · Perfilar','/explore-data Perfila olist_mart: grano y llaves de cada tabla, nulos y duplicados. Lee las descripciones de tablas y columnas y resume las reglas de negocio que traen (pedido válido, ingreso, mes). Cuenta los pedidos por día de junio, julio y agosto de 2018 y dime qué meses están completos.','Alimenta el nivel 4','Reglas: ingreso = order_value de pedidos válidos, por order_month. 610 productos sin categoría. Mayo, junio y julio completos; agosto cortado desde el día 18 (el Nordeste sin pedidos desde el 24).'],
+['2 · Consultar el cierre','/write-query Escribe la consulta del cierre de junio contra mayo de 2018: ingreso (order_value de pedidos válidos), pedidos y ticket promedio, con su variación. Agrega el desglose del ingreso por región del cliente en cinco grupos: São Paulo, Sudeste sin SP (RJ, MG, ES), Sur (PR, SC, RS), Nordeste (BA, PE, CE, PB, RN, AL, SE, PI, MA) y Norte y Centro-Oeste.','Alimenta los niveles 3, 5 y 6','Ingreso R$ 1.145.686 → 1.020.382 (−10,9%); pedidos 6.833 → 6.145 (−10,1%); ticket 167,7 → 166,1 (−1,0%). Las cinco regiones suman −125.304.'],
+['3 · Proyectar','/write-query Pronóstico mensual del ingreso con AI.FORECAST: entrena con order_value de pedidos válidos por order_month, de enero de 2017 a junio de 2018, horizonte de 3 meses e intervalo al 90%. Agrega la prueba de anomalía: otro pronóstico entrenado hasta mayo de 2018 para comparar junio real contra su intervalo.','Alimenta el nivel 8','Junio esperado R$ 1.195.244 (800.160 a 1.459.669): el real cae dentro, no es anomalía. Julio proyectado 1.139.956 (883.045 a 1.360.067).'],
+['4 · Explicar','/analyze ¿Qué explica la caída del ingreso de junio contra mayo? Parte de la consulta del cierre. Primero el dónde (región) y luego el porqué dentro de esa región (categoría y vendedor), hasta donde den los datos. En cada nivel prueba una hipótesis alternativa, como pedidos contra ticket, y anota lo descartado. Usa solo los datos: lo que necesite información externa déjalo como pregunta abierta.','Alimenta la gran idea y los niveles 3, 5 y 9','São Paulo explica −94.270; dentro, relojes −24.902; cinco vendedores suman −71.007. El ticket queda descartado. Pregunta abierta: ¿algo externo en mayo?']];
+$('#tools').innerHTML=[['Explorar',[['/explore-data','Perfila la tabla: grano, reglas del conector y meses completos.','Tiempo 2 · alimenta el nivel 4'],['/analyze','Responde preguntas puntuales y busca qué explica una variación.','Nivel 1 y tiempo 2']]],
+['Construir',[['/write-query','SQL optimizado para el cierre y el forecast.','Tiempo 2 · alimenta los niveles 3 y 8'],['/create-viz','Prueba formas de gráfico en Python antes de elegir.','Nivel 6, opcional'],['/build-dashboard','Tablero HTML autocontenido, rápido de compartir.','Nivel 7, como contraste']]],
+['Verificar',[['/validate','Revisa metodología, cifras y conclusiones antes de compartir.','Tiempo 4 · nivel 11']]]]
  .map((g,i)=>`<div><h3>${i+1} · ${g[0]}</h3>`+g[1].map(c=>`<span class="c">${c[0]}</span><div>${c[1]}</div><div class="lv2">${c[2]}</div>`).join('')+'</div>').join('');
-document.querySelectorAll('article.lv').forEach(a=>{const i=+a.dataset.l;
- (CM[i]||[]).forEach(c=>{a.querySelector('.ln').insertAdjacentHTML('beforeend',`<span class="cmd">${c[0]}</span>`)});
- a.insertAdjacentHTML('beforeend',`<div class="prompt"><div class="ph"><span>Prompt del nivel ${i}</span><button class="cp" data-t="${esc(P[i-1])}">Copiar</button></div><p>${esc(P[i-1])}</p></div>`+(CM[i]||[]).map(c=>`<div class="prompt cp2"><div class="ph"><span>Comando de apoyo</span><button class="cp" data-t="${esc(c[1])}">Copiar</button></div><p>${esc(c[1])}</p></div>`).join('')+`<button class="btn see" data-go="${i}">Ver el resultado en el tablero</button>`)});
+const cbox=(l,x)=>`<div class="prompt cp2"><div class="ph"><span>${l}</span><button class="cp" data-t="${esc(x)}">Copiar</button></div><p>${esc(x)}</p></div>`;
+$('#t2').innerHTML=T2.map(c=>`<div class="t2b"><h4>${c[0]}</h4><div class="feed">${c[2]}</div>${cbox('Comando · '+c[1].split(' ')[0],c[1])}<div class="out"><b>Qué debería salir:</b> ${c[3]}</div></div>`).join('');
+document.querySelectorAll('article.lv:not(.t2)').forEach(a=>{const i=+a.dataset.l;
+ [...(PRE[i]||[]),...(POST[i]||[])].forEach(c=>{a.querySelector('.ln').insertAdjacentHTML('beforeend',`<span class="cmd">${c[1].split(' ')[0]}</span>`)});
+ a.insertAdjacentHTML('beforeend',(PRE[i]||[]).map(c=>cbox(c[0],c[1])).join('')+`<div class="prompt"><div class="ph"><span>Prompt del nivel ${i}${U[i]?`<span class="us">usa: ${U[i]}</span>`:''}</span><button class="cp" data-t="${esc(P[i-1])}">Copiar</button></div><p>${esc(P[i-1])}</p></div>`+(POST[i]||[]).map(c=>cbox(c[0],c[1])).join('')+`<button class="btn see" data-go="${i}">Ver el resultado en el tablero</button>`)});
 document.addEventListener('click',e=>{const b=e.target.closest('.cp');if(b){const t=b.dataset.t;const done=()=>{b.textContent='Copiado';setTimeout(()=>b.textContent='Copiar',1500)};try{navigator.clipboard.writeText(t).then(done,()=>{b.textContent='Selecciona y copia'})}catch(err){b.textContent='Selecciona y copia'}}
  const g=e.target.closest('.see');if(g){show(+g.dataset.go);$('.stick').scrollIntoView({behavior:'smooth',block:'start'})}});
 $('#stairs').innerHTML=L.map((l,i)=>`<a href="#nivel-${i+1}" style="height:${18+i*8.2}%"><b>${i+1}</b><span>${l[0]}</span></a>`).join('');
@@ -582,8 +600,8 @@ $('#prev').onclick=()=>show(+rg.value-1);$('#next').onclick=()=>show(+rg.value+1
 show(1);
 const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting&&innerWidth>980)show(+e.target.dataset.l)})},{rootMargin:'-40% 0px -55% 0px'});
 document.querySelectorAll('article.lv').forEach(a=>io.observe(a));
-$('#intake').innerHTML=[['Decisión','¿Dónde reasigno presupuesto comercial el próximo mes?'],['Audiencia','Gerente comercial'],['Cadencia','Mensual, en la reunión de cierre'],['Comparación','Contra el mes anterior y la meta'],['KPIs','Ingreso, margen y cumplimiento de meta'],['Acción','Si un canal baja del umbral, se revisa su inversión'],['Gran idea','Una sola causa explica la caída; corregirla a tiempo protege la meta'],['Técnica','Es un “¿por qué?”: drivers y cadena de porqués']].map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td></tr>`).join('');
-$('#defs').innerHTML=[['¿Bruta o neta?','Neta','bruta'],['¿Con o sin IGV?','Sin IGV','con IGV'],['¿Qué fecha?','Facturación','pedido']].map(d=>`<div><div class="q">${d[0]}</div><div class="a">${d[1]}</div><div class="x">${d[2]}</div></div>`).join('')+'<div style="grid-column:1/-1"><div class="q">¿Octubre está completo?</div><div class="a">Se cuentan los pendientes y se simulan dos cotas</div><div class="q">Si la conclusión cambia entre la cota baja y la alta, no hay conclusión: se reporta el rango.</div></div>';
+$('#intake').innerHTML=[['Decisión','¿En qué regiones, categorías y vendedores pongo el esfuerzo comercial del mes siguiente?'],['Audiencia','Gerente comercial'],['Cadencia','Mensual, al cierre'],['Comparación','Junio de 2018 contra mayo'],['KPIs','Ingreso, pedidos y ticket promedio'],['Acción','Si una región o un vendedor cae fuerte, se revisa con él'],['Gran idea','Se escribe después de analizar, en el tiempo 2'],['Técnica','Es un “¿por qué?”: drivers y cadena de porqués']].map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td></tr>`).join('');
+$('#defs').innerHTML=[['Pedido válido','is_valid_order','todos los pedidos'],['Ingreso','order_value (ítems + flete)','payment_value'],['Mes','order_month','fecha de entrega']].map(d=>`<div><div class="q">${d[0]}</div><div class="a">${d[1]}</div><div class="x">${d[2]}</div></div>`).join('')+'<div style="grid-column:1/-1"><div class="q">¿Qué meses están completos?</div><div class="a">Mayo, junio y julio. Agosto está cortado desde el día 18</div><div class="q">Por eso agosto no se compara: una caída ahí sería del dato, no de la venta.</div></div>';
 $('#rules').innerHTML=[['Filtros','Máximo tres, en un lugar fijo, con valor por defecto, estado visible y restablecer.'],['Recalcular todo','Al filtrar cambian KPIs, gráficos y titular: un número, un lugar.'],['Detalle bajo demanda','Primero el resumen; el desglose, cuando se pide. Una capa y reversible.'],['Estados','Carga, error y vacío con texto que dice qué hacer. Todo alcanzable con teclado.']].map(r=>`<div><b>${r[0]}</b><span>${r[1]}</span></div>`).join('');
 $('#prof').innerHTML=[['Sala de control','Operativo · alta densidad, estados con texto',['#0B0D10','#14171C','#F2F4F7','#4C8DFF'],'#0B0D10','#F2F4F7'],['Corporativo claro','Gerencial · sobrio, banda de marca',['#ffffff','#f3f4f6','#1f2937','#2563eb'],'#ffffff','#1f2937'],['Amigable','Audiencia amplia · mucho aire',['#fffdf8','#f2efe6','#2d2a26','#e07a5f'],'#fffdf8','#2d2a26'],['Terminal denso','Expertos · máxima densidad',['#000000','#111111','#d4d4d4','#22c55e'],'#000000','#d4d4d4']].map(p=>`<div style="background:${p[3]};color:${p[4]}"><b>${p[0]}</b><div style="font-size:13.5px;opacity:.8">${p[1]}</div><div class="sw">${p[2].map(c=>`<i style="background:${c}"></i>`).join('')}</div></div>`).join('');
 
@@ -591,7 +609,7 @@ $('#prof').innerHTML=[['Sala de control','Operativo · alta densidad, estados co
 $('#crit').innerHTML=[
 ['¿Qué decisión apoya?','Se escribe antes de dibujar. Ordena todo lo demás.'],
 ['¿Qué debo mirar primero?','Jerarquía: un titular-conclusión y tres KPIs.'],
-['¿Esto es bueno o malo?','Cada número con comparación, meta o umbral.'],
+['¿Esto es bueno o malo?','Cada número con su comparación o su umbral.'],
 ['¿Por qué pasó?','Cadena de porqués; lo externo, como pregunta abierta.'],
 ['¿Puedo confiar en el número?','Definiciones, fuente, frescura y gráficos honestos.'],
 ['¿Qué hago ahora?','Cierre con acción, umbral, dueño y fecha.']
@@ -611,7 +629,7 @@ $('#flow').innerHTML=[
 ['C','Conector','BigQuery u otra fuente, con sus definiciones.'],
 ['Q','Consulta','Certificada si existe; solo lectura.'],
 ['D','Dataset','Filas vivas que alimentan el tablero.'],
-['ƒ','Cálculo','Variación o meta, con su fórmula a la vista.'],
+['ƒ','Cálculo','Variación o ticket, con su fórmula a la vista.'],
 ['✓','Marca','Cada KPI ligado a su dataset y campo.'],
 ['P','Página','Titular, KPIs y módulos en orden de lectura.'],
 ['L','Lector','Ve los datos que su acceso le permite.']
@@ -624,8 +642,9 @@ function fig(id,draw){const box=$(id);const s=mk('svg',{});box.appendChild(s);co
 
 /* ---------- puente ---------- */
 fig('#wf',(s,W,H)=>{
- const st=[['Sep',5244,'t'],...CH.map(c=>[c[0],c[1],'d']),['Oct',4814,'t']];
- const lo=0,hi=5600,m={l:8,r:8,t:28,b:40};
+ const SH={'Sudeste sin SP':'Sudeste','Norte y C.-Oeste':'N y CO'};
+ const st=[['Mayo',1145686,'t'],...CH.map(c=>[SH[c[0]]||c[0],c[1],'d']),['Junio',1020382,'t']];
+ const lo=0,hi=1250000,m={l:8,r:8,t:28,b:40};
  const n=st.length,bw=(W-m.l-m.r)/n,y=v=>m.t+(hi-v)/(hi-lo)*(H-m.t-m.b);
  const ink=css('--ink'),mut=css('--mut');
  let run=0;
@@ -635,22 +654,22 @@ fig('#wf',(s,W,H)=>{
   else{a=run;b=run+p[1];run=b;col=p[1]<0?css('--bad'):css('--good')}
   const x=m.l+i*bw+bw*.15,w=bw*.7,top=y(Math.max(a,b)),hgt=Math.max(2,Math.abs(y(a)-y(b)));
   s.appendChild(mk('rect',{x,y:top,width:w,height:hgt,fill:col,'fill-opacity':p[2]==='t'?1:.8,rx:2}));
-  s.appendChild(mk('text',{x:x+w/2,y:top-8,'text-anchor':'middle','font-size':W<520?11:13,fill:ink,'font-weight':600},p[2]==='t'?th(p[1]):fmt(p[1])));
-  s.appendChild(mk('text',{x:x+w/2,y:H-m.b+20,'text-anchor':'middle','font-size':W<520?10.5:13,fill:mut},W<520&&p[0].length>7?p[0].slice(0,5)+'.':p[0]));
+  s.appendChild(mk('text',{x:x+w/2,y:top-8,'text-anchor':'middle','font-size':W<520?11:13,fill:ink,'font-weight':600},p[2]==='t'?(W<620?th(Math.round(p[1]/1000))+' mil':th(p[1])):(W<620?fmt(Math.round(p[1]/1000))+' mil':fmt(p[1]))));
+  s.appendChild(mk('text',{x:x+w/2,y:H-m.b+20,'text-anchor':'middle','font-size':W<520?10.5:13,fill:mut},p[0]));
  });
 });
 
 /* ---------- atención ---------- */
 let accent=false;
 function att(){
- const mx=460;
+ const mx=94270;
  const rows=CH.map((c,i)=>{
-  const col=accent?(i===0?css('--clay'):css('--grey')):RB[i];
+  const col=accent?(i===0?css('--clay'):css('--grey')):RB[i%5];
   return `<div style="display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:10px;align-items:center;margin:12px 0"><span style="${accent&&i===0?'font-weight:600':''}">${c[0]}</span><span style="display:flex;align-items:center;gap:8px"><i style="display:block;height:22px;width:${Math.abs(c[1])/mx*80}%;background:${col};border-radius:2px"></i><span class="sm" style="white-space:nowrap">${fmt(c[1])}</span></span></div>`}).join('');
- const t=accent?'Digital explica casi toda la caída: −460 de −430':'Variación por canal';
+ const t=accent?'São Paulo explica −94.270 de −125.304':'Variación del ingreso por región';
  const leg=accent?'':'<div class="sm mut" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:8px">'+CH.map((c,i)=>`<span><i style="display:inline-block;width:10px;height:10px;background:${RB[i]};margin-right:4px"></i>${c[0]}</span>`).join('')+'</div>';
  const grid=accent?'':'background-image:repeating-linear-gradient(90deg,var(--ln) 0 1px,transparent 1px 60px);';
- $('#att').innerHTML=`<div style="font-weight:600;margin-bottom:6px">${t}</div><div class="sm mut">S/ miles, octubre contra septiembre</div><div style="${grid}padding:4px 0">${rows}</div>${leg}`;
+ $('#att').innerHTML=`<div style="font-weight:600;margin-bottom:6px">${t}</div><div class="sm mut">R$, junio contra mayo de 2018</div><div style="${grid}padding:4px 0">${rows}</div>${leg}`;
  $('#bA').setAttribute('aria-pressed',!accent);$('#bB').setAttribute('aria-pressed',accent);
 }
 $('#bA').onclick=()=>{accent=false;att()};$('#bB').onclick=()=>{accent=true;att()};att();
@@ -660,7 +679,7 @@ fig('#arc',(s,W,H)=>{
  const ink=css('--ink'),mut=css('--mut'),clay=css('--clay'),ln=css('--ln');
  const p=[[.08,.6],[.5,.36],[.92,.55]].map(q=>[q[0]*W,q[1]*H]);
  s.appendChild(mk('path',{d:`M${p[0][0]},${p[0][1]} C${W*.25},${H*.1} ${W*.4},${H*.15} ${p[1][0]},${p[1][1]} S${W*.8},${H*.5} ${p[2][0]},${p[2][1]}`,fill:'none',stroke:ln,'stroke-width':3}));
- const A=[['Inicio','Contexto y tensión: el titular','“El ingreso cae 8,2%”'],['Desarrollo','La evidencia, módulo a módulo','“Digital cae 460; el resto compensa 30”'],['Cierre','La acción, con umbral y dueño','“Revisar la inversión en digital”']];
+ const A=[['Inicio','Contexto y tensión: el titular','“El ingreso de junio cae 10,9%”'],['Desarrollo','La evidencia, módulo a módulo','“São Paulo, relojes y cinco vendedores”'],['Cierre','La acción, con umbral y dueño','“Revisar con los cinco vendedores”']];
  const sm=W<620;
  p.forEach((q,i)=>{
   s.appendChild(mk('circle',{cx:q[0],cy:q[1],r:9,fill:i===2?clay:css('--bg'),stroke:i===2?clay:ink,'stroke-width':2}));
@@ -680,40 +699,45 @@ $('#types').innerHTML=[
 ].map((t,i)=>`<div class="${i===2?'on':''}"><h3 style="margin:0">${t[0]}</h3><div class="sm mut">${t[1]}</div><div class="tl"><i class="pa" style="width:${t[4]}%"></i><i class="fu" style="width:${t[5]}%"></i></div><div class="sm">${t[2]} · <b>${t[3]}</b></div></div>`).join('');
 
 /* ---------- forecast ---------- */
-const FR=[100,102,101,105,108,106,111,114,112,117,121,119];
-const FP=[[122,116,128],[125,116,134],[128,117,139],[131,118,144],[134,119,149],[137,120,154]];
+const FR=[136943,283562,425618,405849,582711,499652,578754,661904,717103,764756,1172192,861527,1101920,979486,1152657,1156249,1145686,1020382,1039784,996974];
+const FMES=['ene 17','feb','mar','abr','may','jun','jul 17','ago','sep','oct','nov','dic','ene 18','feb','mar','abr','may','jun','jul 18','ago 18','sep 18'];
+const FP=[[1139956,883045,1360067],[1191914,872826,1449320],[1225733,877972,1567804]];
+const FA=[1195244,800160,1459669];
 let ftest=false;
 const drawFc=fig('#fc',(s,W,H)=>{
- const ink=css('--ink'),mut=css('--mut'),clay=css('--clay'),grey=css('--grey'),bad=css('--bad');
- const m={l:10,r:46,t:24,b:30},n=18,x=i=>m.l+i*(W-m.l-m.r)/(n-1),lo=95,hi=158,y=v=>m.t+(hi-v)/(hi-lo)*(H-m.t-m.b);
- let realPts=FR.map((v,i)=>[x(i),y(v)]);
+ const ink=css('--ink'),mut=css('--mut'),clay=css('--clay'),grey=css('--grey');
+ const sm=W<560,m={l:40,r:sm?12:20,t:24,b:30},n=21,x=i=>m.l+i*(W-m.l-m.r)/(n-1),hi=1600000,y=v=>m.t+(hi-v)/hi*(H-m.t-m.b);
+ const kk=v=>sm?th(Math.round(v/1000))+'k':th(v);
+ [0,500000,1000000,1500000].forEach(v=>{s.appendChild(mk('text',{x:m.l-6,y:y(v)+4,'text-anchor':'end','font-size':11.5,fill:mut},v?(v/1e6).toString().replace('.',',')+' M':'0'))});
+ const band=(pts)=>'M'+pts.map(p=>`${x(p[0])},${y(p[3])}`).join(' L')+' L'+[...pts].reverse().map(p=>`${x(p[0])},${y(p[2])}`).join(' L')+' Z';
  if(ftest){
-  // prueba: el modelo se entrena hasta M9 y se compara M10-M12
-  const ex=[[115,109,121],[118,110,126],[120,111,129]];
-  const band=ex.map((e,k)=>`${x(9+k)},${y(e[2])}`).join(' L')+' L'+[...ex].reverse().map((e,k)=>`${x(11-k)},${y(e[1])}`).join(' L');
-  s.appendChild(mk('path',{d:`M${x(8)},${y(FR[8])} L${band} L${x(8)},${y(FR[8])} Z`,fill:clay,'fill-opacity':.15}));
-  s.appendChild(mk('path',{d:`M${x(8)},${y(FR[8])} `+ex.map((e,k)=>`L${x(9+k)},${y(e[0])}`).join(' '),fill:'none',stroke:clay,'stroke-width':2,'stroke-dasharray':'6 4'}));
-  s.appendChild(mk('line',{x1:x(8),x2:x(8),y1:m.t,y2:H-m.b,stroke:grey,'stroke-dasharray':'3 4'}));
-  s.appendChild(mk('text',{x:x(8)-6,y:m.t+10,'text-anchor':'end','font-size':12.5,fill:mut},'Entrenado hasta aquí'));
+  const pts=[[16,FR[16],FR[16],FR[16]],[17,...FA]];
+  s.appendChild(mk('path',{d:band(pts),fill:clay,'fill-opacity':.16}));
+  s.appendChild(mk('path',{d:`M${x(16)},${y(FR[16])} L${x(17)},${y(FA[0])}`,fill:'none',stroke:clay,'stroke-width':2,'stroke-dasharray':'6 4'}));
+  s.appendChild(mk('line',{x1:x(16),x2:x(16),y1:m.t,y2:H-m.b,stroke:grey,'stroke-dasharray':'3 4'}));
+  s.appendChild(mk('text',{x:x(16)-6,y:m.t+10,'text-anchor':'end','font-size':12.5,fill:mut},'Entrenado hasta mayo'));
+  s.appendChild(mk('text',{x:x(17)+8,y:y(FA[2])+4,'font-size':12,fill:clay},kk(FA[2])));
+  s.appendChild(mk('text',{x:x(17)+8,y:y(FA[1])+4,'font-size':12,fill:clay},kk(FA[1])));
  } else {
-  const pts=[[11,FR[11],FR[11],FR[11]],...FP.map((p,k)=>[12+k,...p])];
-  const band=pts.map(p=>`${x(p[0])},${y(p[3])}`).join(' L')+' L'+[...pts].reverse().map(p=>`${x(p[0])},${y(p[2])}`).join(' L');
-  s.appendChild(mk('path',{d:'M'+band+' Z',fill:clay,'fill-opacity':.16}));
+  const pts=[[17,FR[17],FR[17],FR[17]],...FP.map((p,k)=>[18+k,...p])];
+  s.appendChild(mk('path',{d:band(pts),fill:clay,'fill-opacity':.16}));
   s.appendChild(mk('path',{d:'M'+pts.map(p=>`${x(p[0])},${y(p[1])}`).join(' L'),fill:'none',stroke:clay,'stroke-width':2,'stroke-dasharray':'6 4'}));
-  s.appendChild(mk('line',{x1:x(11),x2:x(11),y1:m.t,y2:H-m.b,stroke:grey,'stroke-dasharray':'3 4'}));
-  s.appendChild(mk('text',{x:x(11)-6,y:m.t+10,'text-anchor':'end','font-size':12.5,fill:mut},'Real'));
-  s.appendChild(mk('text',{x:x(11)+6,y:m.t+10,'font-size':12.5,fill:clay},'Proyección'));
-  const e=FP[5];
-  s.appendChild(mk('text',{x:x(17)+6,y:y(e[2])+4,'font-size':12.5,fill:ink},e[2]));
-  s.appendChild(mk('text',{x:x(17)+6,y:y(e[1])+4,'font-size':12.5,fill:ink},e[1]));
+  s.appendChild(mk('line',{x1:x(17),x2:x(17),y1:m.t,y2:H-m.b,stroke:grey,'stroke-dasharray':'3 4'}));
+  s.appendChild(mk('text',{x:x(17)-6,y:m.t+10,'text-anchor':'end','font-size':12.5,fill:mut},'Real'));
+  s.appendChild(mk('text',{x:W-m.r,y:m.t-8,'text-anchor':'end','font-size':12.5,fill:clay},'Proyección'));
  }
- s.appendChild(mk('path',{d:'M'+realPts.map(p=>p.join(',')).join(' L'),fill:'none',stroke:grey,'stroke-width':2.5}));
- realPts.forEach((p,i)=>s.appendChild(mk('circle',{cx:p[0],cy:p[1],r:i>=9&&ftest?4.5:2.5,fill:i>=9&&ftest?ink:grey})));
+ const last=ftest?17:17;
+ s.appendChild(mk('path',{d:'M'+FR.slice(0,last+1).map((v,i)=>`${x(i)},${y(v)}`).join(' L'),fill:'none',stroke:grey,'stroke-width':2.5}));
+ FR.forEach((v,i)=>{
+  if(i>last){ if(ftest)return; s.appendChild(mk('circle',{cx:x(i),cy:y(v),r:4.5,fill:i===19?css('--bg'):ink,stroke:ink,'stroke-width':1.5})); return; }
+  s.appendChild(mk('circle',{cx:x(i),cy:y(v),r:(ftest&&i===17)?5:2.5,fill:(ftest&&i===17)?ink:grey}));
+ });
+ if(!ftest&&!sm){s.appendChild(mk('text',{x:x(19),y:y(FR[19])+22,'text-anchor':'middle','font-size':12,fill:mut},'ago: incompleto'))}
  s.appendChild(mk('line',{x1:m.l,x2:W-m.r,y1:H-m.b,y2:H-m.b,stroke:css('--ln')}));
- [0,6,12,17].forEach(i=>s.appendChild(mk('text',{x:x(i),y:H-10,'text-anchor':'middle','font-size':12,fill:mut},'M'+(i+1))));
+ [0,6,12,18].forEach(i=>s.appendChild(mk('text',{x:x(i),y:H-10,'text-anchor':'middle','font-size':12,fill:mut},FMES[i])));
 });
 function setF(t){ftest=t;$('#fP').setAttribute('aria-pressed',!t);$('#fT').setAttribute('aria-pressed',t);
- $('#fcn').textContent=t?'Los tres últimos meses reales caen dentro del intervalo esperado: la variación no es una anomalía. Serie inventada para ilustrar.':'Índice, primer mes = 100. A seis meses el rango va de 120 a 154: el cierre debe funcionar en todo ese rango. Serie inventada para ilustrar.';drawFc()}
+ $('#fcn').textContent=t?'Con datos hasta mayo, junio se esperaba en R$ 1.195.244 (800.160 a 1.459.669, al 90%). Junio real, 1.020.382, cae dentro: la caída es real, pero no es una anomalía.':'Ingreso mensual real (R$) y proyección de AI.FORECAST entrenada hasta junio de 2018, intervalo al 90%. Puntos negros: julio y agosto reales. Los dos caen dentro del rango, aunque agosto está incompleto: caer en el rango no prueba que el dato esté completo.';drawFc()}
 $('#fP').onclick=()=>setF(false);$('#fT').onclick=()=>setF(true);setF(false);
 
 /* ---------- ciclo ---------- */
